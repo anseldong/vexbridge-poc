@@ -1,0 +1,196 @@
+{
+  "controller": {
+    "instance_id": 0,
+    "device_index": 0,
+    "name": "Google Stadia Controller",
+    "guid": "030068bad11800000094000000016800",
+    "num_axes": 6,
+    "num_buttons": 17,
+    "num_hats": 0,
+    "power_level": "wired"
+  },
+  "initial_rest_axes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": {
+    "left_stick_right": {
+      "axis": 4,
+      "pre_rest": 0.0,
+      "peak": -1.0,
+      "post_release_rest": -1.0,
+      "direction": "-"
+    },
+    "left_stick_up": {
+      "axis": 1,
+      "pre_rest": 0.0,
+      "peak": -1.0,
+      "post_release_rest": 0.0,
+      "direction": "-"
+    },
+    "right_stick_right": {
+      "axis": 2,
+      "pre_rest": 0.0,
+      "peak": 0.99997,
+      "post_release_rest": 0.0,
+      "direction": "+"
+    },
+    "right_stick_up": {
+      "axis": 3,
+      "pre_rest": 0.0,
+      "peak": -1.0,
+      "post_release_rest": 0.0,
+      "direction": "-"
+    },
+    "trigger_l2": {
+      "axis": 4,
+      "pre_rest": -1.0,
+      "peak": 0.99997,
+      "post_release_rest": -1.0,
+      "direction": "+"
+    },
+    "trigger_r2": {
+      "axis": 5,
+      "pre_rest": -1.0,
+      "peak": 0.99997,
+      "post_release_rest": -1.0,
+      "direction": "+"
+    }
+  },
+  "buttons": {
+    "A": {
+      "button": 0
+    },
+    "B": {
+      "button": 1
+    },
+    "X": {
+      "button": 2
+    },
+    "Y": {
+      "button": 3
+    },
+    "L1": {
+      "button": 9
+    },
+    "R1": {
+      "button": 10
+    },
+    "L3": {
+      "button": 7
+    },
+    "R3": {
+      "button": 8
+    },
+    "dpad_up": {
+      "button": 11
+    },
+    "dpad_down": {
+      "button": 12
+    },
+    "dpad_left": {
+      "button": 13
+    },
+    "dpad_right": {
+      "button": 14
+    },
+    "options": {
+      "button": 4
+    },
+    "menu": {
+      "button": 6
+    },
+    "assistant": {
+      "button": 16
+    },
+    "capture": {
+      "button": 15
+    },
+    "stadia": {
+      "button": 5
+    }
+  },
+  "post_movement_rest": [
+    {
+      "axis": 0,
+      "min": 0.0,
+      "mean": 0.0,
+      "max": 0.0,
+      "p2p_drift": 0.0,
+      "stdev": 0.0,
+      "classification": "centered_stick (~0.0)",
+      "session_min": -0.01575,
+      "session_max": 0.99997
+    },
+    {
+      "axis": 1,
+      "min": 0.0,
+      "mean": 0.0,
+      "max": 0.0,
+      "p2p_drift": 0.0,
+      "stdev": 0.0,
+      "classification": "centered_stick (~0.0)",
+      "session_min": -1.0,
+      "session_max": 0.13382
+    },
+    {
+      "axis": 2,
+      "min": 0.0,
+      "mean": 0.0,
+      "max": 0.0,
+      "p2p_drift": 0.0,
+      "stdev": 0.0,
+      "classification": "centered_stick (~0.0)",
+      "session_min": -0.07086,
+      "session_max": 0.99997
+    },
+    {
+      "axis": 3,
+      "min": 0.0,
+      "mean": 0.0,
+      "max": 0.0,
+      "p2p_drift": 0.0,
+      "stdev": 0.0,
+      "classification": "centered_stick (~0.0)",
+      "session_min": -1.0,
+      "session_max": 0.0
+    },
+    {
+      "axis": 4,
+      "min": -1.0,
+      "mean": -1.0,
+      "max": -1.0,
+      "p2p_drift": 0.0,
+      "stdev": 0.0,
+      "classification": "trigger_rest_neg1 (~-1.0)",
+      "session_min": -1.0,
+      "session_max": 0.99997
+    },
+    {
+      "axis": 5,
+      "min": -1.0,
+      "mean": -1.0,
+      "max": -1.0,
+      "p2p_drift": 0.0,
+      "stdev": 0.0,
+      "classification": "trigger_rest_neg1 (~-1.0)",
+      "session_min": -1.0,
+      "session_max": 0.99997
+    }
+  ],
+  "hotplug": {
+    "disconnected_instance_id": 0,
+    "reconnected": {
+      "device_index": 0,
+      "instance_id": 2,
+      "name": "Google Stadia Controller",
+      "guid": "030068bad11800000094000000016800",
+      "reconnect_after_s": 5.77
+    },
+    "passed": true
+  }
+}

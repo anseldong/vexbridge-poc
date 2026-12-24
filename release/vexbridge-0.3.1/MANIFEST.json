@@ -1,0 +1,122 @@
+{
+  "package": "vexbridge-host",
+  "version": "0.3.1",
+  "base_release": "0.3.0-rc1",
+  "scope": "non-actuating-host-side-maintenance-release",
+  "generated_utc": "2026-12-24T02:55:52Z",
+  "file_count": 16,
+  "files": [
+    {
+      "filename": "requirements.txt",
+      "purpose": "Pinned external Python dependency (pygame==2.6.1)",
+      "version": "0.3.1",
+      "bytes": 14,
+      "sha256": "e7277bb5a0c03f2c4d5759ea2e139901be458794fbd8ff6194352ef9f39aba9d"
+    },
+    {
+      "filename": "vexbridge_client.py",
+      "purpose": "Direct USB User Port serial transport, sequence tracking, and framed protocol client (40 Hz max CLI help)",
+      "version": "0.3.1",
+      "bytes": 17976,
+      "sha256": "0d66ac81839b433944e743b8c8171c28463aefa837bff2932e9e2cabb2bc307e"
+    },
+    {
+      "filename": "stadia_input_mapper.py",
+      "purpose": "GUID-verified Stadia Controller rev. A normalization, deadband, split-arcade mixing, and trigger-init guard",
+      "version": "0.3.1",
+      "bytes": 16344,
+      "sha256": "0abf09d1545a859e35c98f31a106dfd5f3125efd4450d06a33e05027b1e8edc4"
+    },
+    {
+      "filename": "stadia_safety.py",
+      "purpose": "Host safety state machine (B/Stadia E-stop, fresh centered Menu re-arm, disconnect handling)",
+      "version": "0.3.1",
+      "bytes": 9485,
+      "sha256": "a617741f292d0df648dfd7c654e6cb0bdb8712ce47e5645dfc9d2fe2c644780d"
+    },
+    {
+      "filename": "stadia_vexbridge.py",
+      "purpose": "Hardened v0.3.1 40 Hz Stadia-to-VEXBridge orchestrator with immediate dead-fd cleanup on E-stop/Arm errors",
+      "version": "0.3.1",
+      "bytes": 33233,
+      "sha256": "1cfb6f6abc9a37eaa602437328c106f237a3eb7ad3c36719bda577fc98a59c1c"
+    },
+    {
+      "filename": "stadia_diagnostic.py",
+      "purpose": "Standalone wired Stadia Controller hardware discovery and verification utility (portable default output)",
+      "version": "0.3.1",
+      "bytes": 30438,
+      "sha256": "3e4b1a4029d56e45efda95cfc4ed9a7c66a8b6344f8f939075427a2d33e27b40"
+    },
+    {
+      "filename": "test_phase3b_host.py",
+      "purpose": "Phase 3B host-only regression test suite (12 tests)",
+      "version": "0.3.1",
+      "bytes": 17769,
+      "sha256": "adafc011c296b186051ce4e9c15a70115a9d9514be0a670d893097fa8f8072e2"
+    },
+    {
+      "filename": "test_phase3c_faults.py",
+      "purpose": "Phase 3C host-only fault-injection regression suite (15 tests; portable __file__ default + --output)",
+      "version": "0.3.1",
+      "bytes": 24625,
+      "sha256": "a312c08c78f43f3527b8b30b8fac129ada7757740a8174ae613f6b1c7483550f"
+    },
+    {
+      "filename": "test_phase3d_hardening.py",
+      "purpose": "Phase 3D host-only hardening and bounded-queue regression suite (20 tests; portable __file__ default + --output)",
+      "version": "0.3.1",
+      "bytes": 22619,
+      "sha256": "380a8d63de23ad7576de8b62566f6dfcd3ce8338e5af7a5432db5f4e0eaca20e"
+    },
+    {
+      "filename": "test_phase3f_patch.py",
+      "purpose": "Phase 3F patch and portability regression suite (10 tests covering AUD-3E-1 through AUD-3E-5)",
+      "version": "0.3.1",
+      "bytes": 13756,
+      "sha256": "ef9d62345ad8d28cc642dd5a119ec2a1eeef993bb93adb8cb6c323df2c3640a7"
+    },
+    {
+      "filename": "VEXBRIDGE_ARCHITECTURE.md",
+      "purpose": "Complete end-to-end system architecture and bounded in-flight frame documentation (relative links)",
+      "version": "0.3.1",
+      "bytes": 7772,
+      "sha256": "d7401e746d8127f130a82fe5f486016e4656c6bb22bc15f209d475f2aaf00b10"
+    },
+    {
+      "filename": "VEXBRIDGE_SAFETY_MODEL.md",
+      "purpose": "Host safety, Brain safety, independent watchdog, and failure/recovery specification",
+      "version": "0.3.1",
+      "bytes": 7297,
+      "sha256": "0c9ea216ce0120f47f7c695b92fab620d6a452bd8c2505e449b6c2497b25bdf3"
+    },
+    {
+      "filename": "STADIA_CONTROLLER_MAPPING.md",
+      "purpose": "Empirically verified Stadia Controller rev. A mapping and split-arcade mixing equations (relative links)",
+      "version": "0.3.1",
+      "bytes": 6390,
+      "sha256": "249d6b948ac82105a3904d9316fc12ec94abc37c2a57339b35773b9a4d44468f"
+    },
+    {
+      "filename": "PHASE3C_SAFETY_AUDIT.md",
+      "purpose": "Phase 3C safety audit identifying AUD-1 through AUD-6 (relative links)",
+      "version": "0.3.1",
+      "bytes": 14244,
+      "sha256": "e1334bc6804c49e18e3ea62c96f342849e90ca54cde7982280bdf7d529c96b38"
+    },
+    {
+      "filename": "PHASE3D_RESULTS.md",
+      "purpose": "Phase 3D hardening verification report (corrected Brain placeholder variable names target_left/target_right)",
+      "version": "0.3.1",
+      "bytes": 16365,
+      "sha256": "910f98e4c46025220bb4fdc7d85ae7ef8e29b4a718875d6f2995af6156acf7c0"
+    },
+    {
+      "filename": "RELEASE_NOTES.md",
+      "purpose": "Release notes for VEXBridge v0.3.1 maintenance release",
+      "version": "0.3.1",
+      "bytes": 4037,
+      "sha256": "d1d60634a9ab866aed305a47364330d582cebe85a368ae6168a8eb313cb27159"
+    }
+  ]
+}

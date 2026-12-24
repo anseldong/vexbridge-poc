@@ -1,0 +1,35 @@
+{
+  "port": "/dev/cu.usbmodem103",
+  "tests": {
+    "host_sigkill_watchdog": {
+      "status": "PASS",
+      "child_drives": 15,
+      "last_seq": 15,
+      "brain_wd_ms": 267,
+      "brain_stat": "STAT SAFE_STOP 0 0 15 15 0 0 1 0 WATCHDOG 267 151 306152"
+    },
+    "serial_reconnect_no_auto_rearm": {
+      "status": "PASS",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "drives_sent": 0
+    },
+    "explicit_rearm_and_stale_d_rejected": {
+      "status": "PASS",
+      "drive_while_stopped": "ERR NOT_ARMED SAFE_STOP 16 8016 307444",
+      "stale_arm_rejected": "ERR DUPLICATE_SEQ SAFE_STOP 15 6750 307460",
+      "fresh_arm": "OK A 16 READY 11127 307474",
+      "arm_rtt_ms": 17.368,
+      "stale_drive_after_rearm": "ERR STALE_SEQ READY 15 11288 307491",
+      "post_stale_stat": "STAT READY 0 0 16 18 3 0 1 2 NONE 267 157 307507"
+    },
+    "estop_during_40hz_streaming": {
+      "status": "PASS",
+      "drives_streamed_before_estop": 40,
+      "estop_response": "OK S SAFE_STOP 0 0 3128 308521",
+      "estop_tx_ms": 0.026,
+      "estop_rtt_ms": 31.094,
+      "verified_stat": "STAT SAFE_STOP 0 0 56 59 3 0 1 3 ESTOP 267 161 308532"
+    }
+  }
+}

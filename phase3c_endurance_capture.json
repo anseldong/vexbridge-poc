@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "port": "/dev/cu.usbmodem103",
+  "target_rate_hz": 40.0,
+  "duration_target_s": 600.0,
+  "wall_s": 600.0,
+  "actual_rate_hz": 40.0,
+  "sent": 24000,
+  "acked": 24000,
+  "missing_acks": 0,
+  "brain_errors": 0,
+  "err_samples": [],
+  "seq_gaps": 0,
+  "watchdog_events": [],
+  "brain_accepted_delta": 24000,
+  "brain_rejected_delta": 0,
+  "brain_dropped_delta": 0,
+  "brain_wd_trips_delta": 0,
+  "max_inflight_depth": 2,
+  "tx_ms": {
+    "n": 24000,
+    "min": 0.024,
+    "median": 0.084,
+    "mean": 0.083,
+    "stdev": 0.027,
+    "p95": 0.109,
+    "max": 2.183
+  },
+  "brain_proc_us": {
+    "n": 24000,
+    "min": 4182.0,
+    "median": 11919.5,
+    "mean": 12067.769,
+    "stdev": 2848.095,
+    "p95": 16975.0,
+    "max": 22324.0
+  },
+  "rtt_ms": {
+    "n": 24000,
+    "min": 15.146,
+    "median": 21.321,
+    "mean": 21.513,
+    "stdev": 2.283,
+    "p95": 26.025,
+    "max": 30.601
+  },
+  "first_minute_rtt_ms": {
+    "n": 2400,
+    "min": 15.214,
+    "median": 21.232,
+    "mean": 21.453,
+    "stdev": 2.281,
+    "p95": 25.955,
+    "max": 30.601
+  },
+  "final_minute_rtt_ms": {
+    "n": 2400,
+    "min": 15.195,
+    "median": 21.359,
+    "mean": 21.56,
+    "stdev": 2.291,
+    "p95": 26.107,
+    "max": 29.06
+  },
+  "first_to_final_mean_drift_ms": 0.107,
+  "per_minute": {
+    "min_1": {
+      "n": 2400,
+      "min": 15.214,
+      "median": 21.232,
+      "mean": 21.453,
+      "stdev": 2.281,
+      "p95": 25.955,
+      "max": 30.601,
+      "max_inflight": 2
+    },
+    "min_2": {
+      "n": 2400,
+      "min": 15.359,
+      "median": 21.256,
+      "mean": 21.458,
+      "stdev": 2.25,
+      "p95": 25.962,
+      "max": 28.722,
+      "max_inflight": 2
+    },
+    "min_3": {
+      "n": 2400,
+      "min": 15.24,
+      "median": 21.273,
+      "mean": 21.445,
+      "stdev": 2.238,
+      "p95": 25.937,
+      "max": 27.778,
+      "max_inflight": 2
+    },
+    "min_4": {
+      "n": 2400,
+      "min": 15.497,
+      "median": 21.293,
+      "mean": 21.463,
+      "stdev": 2.237,
+      "p95": 25.937,
+      "max": 28.956,
+      "max_inflight": 2
+    },
+    "min_5": {
+      "n": 2400,
+      "min": 15.492,
+      "median": 21.343,
+      "mean": 21.557,
+      "stdev": 2.337,
+      "p95": 26.144,
+      "max": 28.294,
+      "max_inflight": 2
+    },
+    "min_6": {
+      "n": 2400,
+      "min": 15.204,
+      "median": 21.341,
+      "mean": 21.539,
+      "stdev": 2.285,
+      "p95": 26.059,
+      "max": 28.805,
+      "max_inflight": 2
+    },
+    "min_7": {
+      "n": 2400,
+      "min": 15.295,
+      "median": 21.374,
+      "mean": 21.542,
+      "stdev": 2.288,
+      "p95": 26.078,
+      "max": 27.956,
+      "max_inflight": 2
+    },
+    "min_8": {
+      "n": 2400,
+      "min": 15.146,
+      "median": 21.377,
+      "mean": 21.564,
+      "stdev": 2.322,
+      "p95": 26.067,
+      "max": 28.96,
+      "max_inflight": 2
+    },
+    "min_9": {
+      "n": 2400,
+      "min": 15.323,
+      "median": 21.348,
+      "mean": 21.55,
+      "stdev": 2.3,
+      "p95": 26.111,
+      "max": 28.554,
+      "max_inflight": 2
+    },
+    "min_10": {
+      "n": 2400,
+      "min": 15.195,
+      "median": 21.359,
+      "mean": 21.56,
+      "stdev": 2.291,
+      "p95": 26.107,
+      "max": 29.06,
+      "max_inflight": 2
+    }
+  },
+  "shutdown_estop_rtt_ms": 8.246
+}

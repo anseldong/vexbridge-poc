@@ -1,0 +1,209 @@
+{
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "tests": [
+    {
+      "id": 1,
+      "name": "Controller disconnect during ACTIVE",
+      "initial_state": "ACTIVE",
+      "injected_failure": "JOYDEVICEREMOVED(id=10)",
+      "expected_state": "SAFE_STOP",
+      "actual_state": "host=SAFE_STOP/brain=SAFE_STOP",
+      "commands_transmitted": [
+        "S"
+      ],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "name": "Controller disconnect while already SAFE_STOP",
+      "initial_state": "SAFE_STOP",
+      "injected_failure": "JOYDEVICEREMOVED(id=10)",
+      "expected_state": "SAFE_STOP",
+      "actual_state": "host=SAFE_STOP/brain=SAFE_STOP",
+      "commands_transmitted": [
+        "S"
+      ],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "name": "Unexpected controller GUID during reconnect",
+      "initial_state": "SAFE_STOP (disconnected)",
+      "injected_failure": "JOYDEVICEADDED(wrong Xbox GUID)",
+      "expected_state": "SAFE_STOP (rejected)",
+      "actual_state": "host=SAFE_STOP/connected=False/rejected=1",
+      "commands_transmitted": [],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "name": "Serial write failure during ACTIVE",
+      "initial_state": "ACTIVE",
+      "injected_failure": "OSError(Errno 6) on send_raw()",
+      "expected_state": "SAFE_STOP (closed)",
+      "actual_state": "host=SAFE_STOP/fd=None/exc=OSError",
+      "commands_transmitted": [],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": "AUD-1: caller catches OSError & calls shutdown(); Brain WD is independent fallback"
+    },
+    {
+      "id": 5,
+      "name": "Serial read failure during ACTIVE",
+      "initial_state": "ACTIVE",
+      "injected_failure": "ConnectionError(EOF) on read_lines()",
+      "expected_state": "SAFE_STOP (closed)",
+      "actual_state": "host=SAFE_STOP/fd=None/exc=ConnectionError",
+      "commands_transmitted": [
+        "D 57 57 4"
+      ],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": "AUD-1: failed fd closed cleanly without faking S; Brain WD is fallback"
+    },
+    {
+      "id": 6,
+      "name": "Host-side exception during main event loop",
+      "initial_state": "ACTIVE",
+      "injected_failure": "HID read OSError + RuntimeError in loop",
+      "expected_state": "SAFE_STOP",
+      "actual_state": "host=SAFE_STOP/brain=SAFE_STOP",
+      "commands_transmitted": [
+        "S",
+        "S"
+      ],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 7,
+      "name": "E-stop while drive frame awaiting ACK",
+      "initial_state": "ACTIVE (unacked D in flight)",
+      "injected_failure": "Button B press 10ms after unacked D",
+      "expected_state": "SAFE_STOP",
+      "actual_state": "host=SAFE_STOP/brain=SAFE_STOP/pending=0",
+      "commands_transmitted": [
+        "D 57 57 4",
+        "S"
+      ],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 8,
+      "name": "Re-arm attempted while controller disconnected",
+      "initial_state": "SAFE_STOP (disconnected)",
+      "injected_failure": "Stray Menu event while disconnected",
+      "expected_state": "SAFE_STOP",
+      "actual_state": "host=SAFE_STOP/brain=SAFE_STOP",
+      "commands_transmitted": [],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 9,
+      "name": "Re-arm attempted with off-center stick state",
+      "initial_state": "SAFE_STOP",
+      "injected_failure": "Menu press while RX=+0.25 (>0.08)",
+      "expected_state": "SAFE_STOP (rejected)",
+      "actual_state": "host=SAFE_STOP/rej=STICKS_NOT_CENTERED",
+      "commands_transmitted": [],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 10,
+      "name": "Rapid E-stop and Menu in same event batch",
+      "initial_state": "SAFE_STOP (centered)",
+      "injected_failure": "JOYBUTTONDOWN(Menu=6) + JOYBUTTONDOWN(B=1) same tick",
+      "expected_state": "SAFE_STOP (E-stop wins)",
+      "actual_state": "host=SAFE_STOP/reason=ESTOP_BTN_B",
+      "commands_transmitted": [
+        "S"
+      ],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 11,
+      "name": "Repeated disconnect/reconnect cycles (x3)",
+      "initial_state": "ACTIVE",
+      "injected_failure": "3x unplug + replug with deflected stick",
+      "expected_state": "SAFE_STOP (no auto-rearm)",
+      "actual_state": "host=SAFE_STOP/brain=SAFE_STOP/iid=16",
+      "commands_transmitted": [
+        "S",
+        "S",
+        "S"
+      ],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 12,
+      "name": "Shutdown while ACTIVE",
+      "initial_state": "ACTIVE",
+      "injected_failure": "bridge.shutdown()",
+      "expected_state": "Brain SAFE_STOP + closed",
+      "actual_state": "brain=SAFE_STOP/fd=None",
+      "commands_transmitted": [
+        "S"
+      ],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": "AUD-2/3: sends S (twice via estop+close); safety.state not updated before log"
+    },
+    {
+      "id": 13,
+      "name": "Shutdown while SAFE_STOP",
+      "initial_state": "SAFE_STOP",
+      "injected_failure": "bridge.shutdown()",
+      "expected_state": "SAFE_STOP + closed",
+      "actual_state": "host=SAFE_STOP/brain=SAFE_STOP/fd=None",
+      "commands_transmitted": [
+        "S"
+      ],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 14,
+      "name": "Trigger init guard resets across controller reconnects",
+      "initial_state": "SAFE_STOP (triggers initialized)",
+      "injected_failure": "Reconnect with pre-HID 0.0 triggers -> then -1.0 HID",
+      "expected_state": "l2/r2 None -> then 0.0",
+      "actual_state": "pre_init=False(None) -> post_init=True(0.0)",
+      "commands_transmitted": [],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "id": 15,
+      "name": "No failure path silently resumes D frames (incl. Brain WD)",
+      "initial_state": "ACTIVE",
+      "injected_failure": "Brain EVT WATCHDOG_STOP + 10 ticks held stick",
+      "expected_state": "SAFE_STOP (0 D frames)",
+      "actual_state": "host=SAFE_STOP/post_wd_cmds=[]",
+      "commands_transmitted": [],
+      "d_sent_after_estop": false,
+      "status": "PASS",
+      "notes": ""
+    }
+  ]
+}

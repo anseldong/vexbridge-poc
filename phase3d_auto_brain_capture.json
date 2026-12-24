@@ -1,0 +1,55 @@
+{
+  "tests": {
+    "startup_brain_ready_remains_disarmed": {
+      "status": "PASS",
+      "brain_state": "READY",
+      "host_state": "SAFE_STOP",
+      "drives_sent": 0
+    },
+    "shutdown_single_estop_physical": {
+      "status": "PASS",
+      "estops_sent": 1,
+      "shutdown_estop_ok": true,
+      "estop_rtt_ms": {
+        "n": 1,
+        "min": 9.522,
+        "median": 9.522,
+        "mean": 9.522,
+        "stdev": 0.0,
+        "p95": 9.522,
+        "max": 9.522
+      }
+    },
+    "serial_failure_brain_watchdog_and_reconnect_disarmed": {
+      "status": "PASS",
+      "brain_wd_ms": 250,
+      "brain_stat": "STAT SAFE_STOP 0 0 11 12 0 0 1 1 WATCHDOG 250 845 193093",
+      "reconnected_host_state": "SAFE_STOP"
+    },
+    "15s_40hz_regression": {
+      "status": "PASS",
+      "sent": 600,
+      "acked": 600,
+      "actual_rate_hz": 40.0,
+      "rtt_ms": {
+        "n": 600,
+        "min": 15.521,
+        "median": 21.234,
+        "mean": 21.423,
+        "stdev": 2.278,
+        "p95": 25.97,
+        "max": 29.062
+      },
+      "brain_proc_us": {
+        "n": 600,
+        "min": 4790.0,
+        "median": 11873.5,
+        "mean": 12156.59,
+        "stdev": 2886.429,
+        "p95": 17406.0,
+        "max": 21770.0
+      },
+      "max_inflight_depth": 2
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+	"extension": {
+		"version": "0.8.2026020401",
+		"json": 2
+	},
+	"project": {
+		"name": "vexbridge_poc",
+		"description": "VEXBridge Phase 1 harmless communication PoC",
+		"creationDate": "12/22/2026, 7:15:00 PM",
+		"platform": "IQ2",
+		"language": "python",
+		"slot": 7,
+		"sdkVersion": "IQ2_1_0_0_21",
+		"python": {
+			"main": "brain_protocol.py"
+		}
+	}
+}

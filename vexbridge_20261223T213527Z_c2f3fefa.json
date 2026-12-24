@@ -1,0 +1,207 @@
+{
+  "version": "0.3.0-rc1",
+  "run_id": "vexbridge_20261223T213527Z_c2f3fefa",
+  "timestamp_utc": "2026-12-23T21:35:27.300131Z",
+  "target_rate_hz": 40.0,
+  "active_window_s": 11.643,
+  "achieved_active_hz": 38.05,
+  "drives_sent": 443,
+  "drives_acked": 441,
+  "drives_missing": 0,
+  "drives_evicted_pending": 0,
+  "brain_errors": 0,
+  "estops_sent": 6,
+  "estops_failed": 0,
+  "arms_sent": 5,
+  "arms_succeeded": 5,
+  "max_commands_per_write": 1,
+  "max_inflight_depth": 3,
+  "max_pending_acks_limit": 8,
+  "shutdown_estop_ok": true,
+  "shutdown_estop_error": null,
+  "bench_checks": {
+    "ready_to_active": true,
+    "estop_via_b": true,
+    "estop_via_stadia": true,
+    "rearm_via_menu_centered": true,
+    "rearm_rejected_off_center": true,
+    "disconnect_to_safe_stop": true,
+    "reconnect_stays_safe_stop": true,
+    "sustained_40hz_no_errors": true
+  },
+  "first20_rtt_mean_ms": 21.654,
+  "last20_rtt_mean_ms": 19.733,
+  "tx_ms": {
+    "n": 443,
+    "min": 0.028,
+    "median": 0.077,
+    "mean": 0.078,
+    "stdev": 0.02,
+    "p95": 0.107,
+    "max": 0.207
+  },
+  "brain_proc_us": {
+    "n": 441,
+    "min": 4468.0,
+    "median": 11011.0,
+    "mean": 11361.311,
+    "stdev": 3339.781,
+    "p95": 17752.0,
+    "max": 22688.0
+  },
+  "rtt_ms": {
+    "n": 441,
+    "min": 16.08,
+    "median": 21.483,
+    "mean": 21.559,
+    "stdev": 3.856,
+    "p95": 28.663,
+    "max": 39.025
+  },
+  "estop_rtt_ms": {
+    "n": 6,
+    "min": 7.809,
+    "median": 8.306,
+    "mean": 8.633,
+    "stdev": 0.958,
+    "p95": 10.389,
+    "max": 10.389
+  },
+  "arm_rtt_ms": {
+    "n": 5,
+    "min": 11.979,
+    "median": 14.197,
+    "mean": 13.71,
+    "stdev": 1.401,
+    "p95": 15.518,
+    "max": 15.518
+  },
+  "transitions": [
+    {
+      "t_s": 0.918,
+      "event": "SESSION_INIT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "brain=SAFE_STOP host=SAFE_STOP ctrl_connected=True guid=030068bad11800000094000000016800"
+    },
+    {
+      "t_s": 3.702,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1247 READY 6957 600967 (rtt=12.66ms)"
+    },
+    {
+      "t_s": 5.29,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=-2 R=-2"
+    },
+    {
+      "t_s": 10.113,
+      "event": "ESTOP_BTN_B",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 2825 607388 (rtt=8.27ms)"
+    },
+    {
+      "t_s": 12.834,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1430 READY 9131 610104 (rtt=15.52ms)"
+    },
+    {
+      "t_s": 16.657,
+      "event": "ESTOP_BTN_B",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 2304 613938 (rtt=7.81ms)"
+    },
+    {
+      "t_s": 17.924,
+      "event": "REARM_REJECTED",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "STICKS_NOT_CENTERED"
+    },
+    {
+      "t_s": 18.648,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1431 READY 4340 615925 (rtt=14.20ms)"
+    },
+    {
+      "t_s": 21.865,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=-5 R=-5"
+    },
+    {
+      "t_s": 26.273,
+      "event": "ESTOP_BTN_STADIA",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 2706 623563 (rtt=8.35ms)"
+    },
+    {
+      "t_s": 28.519,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1600 READY 4700 625804 (rtt=14.20ms)"
+    },
+    {
+      "t_s": 29.809,
+      "event": "CONTROLLER_DISCONNECTED",
+      "host_state": "SAFE_STOP",
+      "brain_state": "READY",
+      "detail": "JOYDEVICEREMOVED"
+    },
+    {
+      "t_s": 29.818,
+      "event": "CONTROLLER_DISCONNECTED",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 1707 627110 (rtt=9.03ms)"
+    },
+    {
+      "t_s": 32.643,
+      "event": "CONTROLLER_RECONNECTED_UNARMED",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "instance_id=2 guid=030068bad11800000094000000016800"
+    },
+    {
+      "t_s": 39.358,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1601 READY 7688 636656 (rtt=11.98ms)"
+    },
+    {
+      "t_s": 40.179,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=-1 R=-1"
+    },
+    {
+      "t_s": 42.617,
+      "event": "ESTOP_BTN_B",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 2655 639921 (rtt=10.39ms)"
+    },
+    {
+      "t_s": 45.377,
+      "event": "SHUTDOWN_ESTOP",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 1952 642684 (rtt=7.96ms)"
+    }
+  ]
+}

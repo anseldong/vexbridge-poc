@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "port": "/dev/cu.usbmodem103",
+  "target_rate_hz": 40.0,
+  "duration_target_s": 15.0,
+  "wall_s": 15.0,
+  "actual_rate_hz": 40.0,
+  "sent": 600,
+  "acked": 600,
+  "missing_acks": 0,
+  "brain_errors": 0,
+  "err_samples": [],
+  "seq_gaps": 0,
+  "watchdog_events": [],
+  "brain_accepted_delta": 600,
+  "brain_rejected_delta": 0,
+  "brain_dropped_delta": 0,
+  "brain_wd_trips_delta": 0,
+  "max_inflight_depth": 2,
+  "tx_ms": {
+    "n": 600,
+    "min": 0.039,
+    "median": 0.077,
+    "mean": 0.081,
+    "stdev": 0.022,
+    "p95": 0.111,
+    "max": 0.247
+  },
+  "brain_proc_us": {
+    "n": 600,
+    "min": 4790.0,
+    "median": 11873.5,
+    "mean": 12156.59,
+    "stdev": 2886.429,
+    "p95": 17406.0,
+    "max": 21770.0
+  },
+  "rtt_ms": {
+    "n": 600,
+    "min": 15.521,
+    "median": 21.234,
+    "mean": 21.423,
+    "stdev": 2.278,
+    "p95": 25.97,
+    "max": 29.062
+  },
+  "first_minute_rtt_ms": {
+    "n": 600,
+    "min": 15.521,
+    "median": 21.234,
+    "mean": 21.423,
+    "stdev": 2.278,
+    "p95": 25.97,
+    "max": 29.062
+  },
+  "final_minute_rtt_ms": {
+    "n": 600,
+    "min": 15.521,
+    "median": 21.234,
+    "mean": 21.423,
+    "stdev": 2.278,
+    "p95": 25.97,
+    "max": 29.062
+  },
+  "first_to_final_mean_drift_ms": 0.0,
+  "per_minute": {
+    "min_1": {
+      "n": 600,
+      "min": 15.521,
+      "median": 21.234,
+      "mean": 21.423,
+      "stdev": 2.278,
+      "p95": 25.97,
+      "max": 29.062,
+      "max_inflight": 2
+    }
+  },
+  "shutdown_estop_rtt_ms": 8.971
+}

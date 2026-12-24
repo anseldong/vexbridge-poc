@@ -1,0 +1,16 @@
+414528eb0b8109998af5af095646d1680fe18f96597c07628dc3078414513865  release/vexbridge-0.3.0-rc1/vexbridge_client.py
+0abf09d1545a859e35c98f31a106dfd5f3125efd4450d06a33e05027b1e8edc4  release/vexbridge-0.3.0-rc1/stadia_input_mapper.py
+a617741f292d0df648dfd7c654e6cb0bdb8712ce47e5645dfc9d2fe2c644780d  release/vexbridge-0.3.0-rc1/stadia_safety.py
+b8278a934cfb4768b494d175f8682c8aec4085551f6a752c0959c00cf589ec37  release/vexbridge-0.3.0-rc1/stadia_vexbridge.py
+e4bf706c6e24d2e65cec43595c7c7a0ee850d18f5e97915975fbe914489fbd65  release/vexbridge-0.3.0-rc1/stadia_diagnostic.py
+adafc011c296b186051ce4e9c15a70115a9d9514be0a670d893097fa8f8072e2  release/vexbridge-0.3.0-rc1/test_phase3b_host.py
+b5992316d8ddd734019f5a39e9b24dd44a73244b1e3927e1815180776c87cacd  release/vexbridge-0.3.0-rc1/test_phase3c_faults.py
+fdd76ece9436de3072565284f0862b3b921648bc8c3994e1461bec6c1d456cf0  release/vexbridge-0.3.0-rc1/test_phase3d_hardening.py
+f4ebd2f269d654f07e877cac37cb8d333b7c047e3b6f62519921825ec254cfde  release/vexbridge-0.3.0-rc1/VEXBRIDGE_ARCHITECTURE.md
+0c9ea216ce0120f47f7c695b92fab620d6a452bd8c2505e449b6c2497b25bdf3  release/vexbridge-0.3.0-rc1/VEXBRIDGE_SAFETY_MODEL.md
+bb59da18d35693dd1029393647141430acc1b576d153d90bbb16c1df56d78ed5  release/vexbridge-0.3.0-rc1/STADIA_CONTROLLER_MAPPING.md
+8153180544a87e28a1404e160b182a01eb26fcd44133e07b89d4cbd20df324d8  release/vexbridge-0.3.0-rc1/PHASE3C_SAFETY_AUDIT.md
+7777177a9159087eb12c9362a3b242c1eebbd9242305adac8293c01988f6edf8  release/vexbridge-0.3.0-rc1/PHASE3D_RESULTS.md
+e363ad2356cca3a27a186a3522c55816985889b496fe55f0e171b473f461f674  release/vexbridge-0.3.0-rc1/RELEASE_NOTES.md
+bc47a2fc280978166e42eb6156da78e5a4e6711b69bea906f7daa98c2b39a168  release/vexbridge-0.3.0-rc1/MANIFEST.md
+572273ad617759b3b6f6f5e108b30a4dce2375d169a588229623166c58059443  release/vexbridge-0.3.0-rc1/MANIFEST.json

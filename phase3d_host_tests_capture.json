@@ -1,0 +1,127 @@
+{
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "tests": [
+    {
+      "id": 1,
+      "name": "Serial write failure forces host SAFE_STOP",
+      "status": "PASS",
+      "detail": "state=SAFE_STOP reason=SERIAL_ERROR fd=None"
+    },
+    {
+      "id": 2,
+      "name": "Serial read failure forces host SAFE_STOP",
+      "status": "PASS",
+      "detail": "state=SAFE_STOP reason=SERIAL_ERROR fd=None"
+    },
+    {
+      "id": 3,
+      "name": "No D frames after serial failure",
+      "status": "PASS",
+      "detail": "post_cmds=[]"
+    },
+    {
+      "id": 4,
+      "name": "Shutdown from ACTIVE",
+      "status": "PASS",
+      "detail": "host=SAFE_STOP brain=SAFE_STOP cmds=['S']"
+    },
+    {
+      "id": 5,
+      "name": "Shutdown from SAFE_STOP",
+      "status": "PASS",
+      "detail": "cmds=['S']"
+    },
+    {
+      "id": 6,
+      "name": "Repeated shutdown is safe (idempotent)",
+      "status": "PASS",
+      "detail": "extra_tx=0"
+    },
+    {
+      "id": 7,
+      "name": "Exactly ONE E-stop transmitted during successful shutdown",
+      "status": "PASS",
+      "detail": "shutdown_cmds=['S']"
+    },
+    {
+      "id": 8,
+      "name": "Failed E-stop transmission reported honestly",
+      "status": "PASS",
+      "detail": "err=OSError: [Errno 5] Input/output error"
+    },
+    {
+      "id": 9,
+      "name": "Timestamped captures are unique with run_id/UTC",
+      "status": "PASS",
+      "detail": "vexbridge_20261224T024402Z_19fea983.json vs vexbridge_20261224T024402Z_774ffa25.json"
+    },
+    {
+      "id": 10,
+      "name": "Existing captures refused without --overwrite",
+      "status": "PASS",
+      "detail": "refused=True explicit_overwrite=True"
+    },
+    {
+      "id": 11,
+      "name": "Startup with Brain READY requires explicit re-arm",
+      "status": "PASS",
+      "detail": "cmds=['A 1', 'D 46 46 2']"
+    },
+    {
+      "id": 12,
+      "name": "Startup with Brain SAFE_STOP requires explicit re-arm",
+      "status": "PASS",
+      "detail": "cmds=['A 1']"
+    },
+    {
+      "id": 13,
+      "name": "Re-arm rejected with disconnected controller",
+      "status": "PASS",
+      "detail": "cmds=[]"
+    },
+    {
+      "id": 14,
+      "name": "Re-arm rejected with off-center sticks (all 4 axes)",
+      "status": "PASS",
+      "detail": "axes 0,1,2,3 >0.08 rejected"
+    },
+    {
+      "id": 15,
+      "name": "Re-arm requires fresh Menu rising edge",
+      "status": "PASS",
+      "detail": "held_no_arm=True fresh_arm=READY"
+    },
+    {
+      "id": 16,
+      "name": "No auto-rearm after controller or serial reconnect",
+      "status": "PASS",
+      "detail": "ctrl=True serial=True"
+    },
+    {
+      "id": 17,
+      "name": "No stale D frame or state flip after E-stop",
+      "status": "PASS",
+      "detail": "host=SAFE_STOP brain=SAFE_STOP cmds=[]"
+    },
+    {
+      "id": 18,
+      "name": "Pending ACKs never replay old drive frames",
+      "status": "PASS",
+      "detail": "lefts=[18, 46, 73, 100] newest=100"
+    },
+    {
+      "id": 19,
+      "name": "Maximum in-flight depth remains strictly bounded",
+      "status": "PASS",
+      "detail": "cur=8 max=8 limit=8 evicted=22"
+    },
+    {
+      "id": 20,
+      "name": "Sequence synchronization recovers cleanly after transport failure",
+      "status": "PASS",
+      "detail": "resumed_from=102 cmds=['A 103', 'D 57 57 104']"
+    }
+  ]
+}

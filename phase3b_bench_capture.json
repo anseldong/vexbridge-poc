@@ -1,0 +1,107 @@
+{
+  "target_rate_hz": 40.0,
+  "active_window_s": 21.41,
+  "achieved_active_hz": 38.3,
+  "drives_sent": 820,
+  "drives_acked": 820,
+  "drives_missing": 0,
+  "brain_errors": 0,
+  "estops_sent": 2,
+  "arms_sent": 1,
+  "arms_succeeded": 1,
+  "max_commands_per_write": 1,
+  "bench_checks": {
+    "ready_to_active": true,
+    "estop_via_b": true,
+    "estop_via_stadia": false,
+    "rearm_via_menu_centered": true,
+    "rearm_rejected_off_center": false,
+    "disconnect_to_safe_stop": false,
+    "reconnect_stays_safe_stop": false,
+    "sustained_40hz_no_errors": true
+  },
+  "first20_rtt_mean_ms": 24.051,
+  "last20_rtt_mean_ms": 18.431,
+  "tx_ms": {
+    "n": 820,
+    "min": 0.037,
+    "median": 0.078,
+    "mean": 0.078,
+    "stdev": 0.018,
+    "p95": 0.106,
+    "max": 0.164
+  },
+  "brain_proc_us": {
+    "n": 820,
+    "min": 4241.0,
+    "median": 10532.5,
+    "mean": 10367.855,
+    "stdev": 2967.079,
+    "p95": 15916.0,
+    "max": 21356.0
+  },
+  "rtt_ms": {
+    "n": 820,
+    "min": 15.937,
+    "median": 18.996,
+    "mean": 19.835,
+    "stdev": 3.034,
+    "p95": 26.411,
+    "max": 31.55
+  },
+  "estop_rtt_ms": {
+    "n": 2,
+    "min": 8.465,
+    "median": 8.799,
+    "mean": 8.799,
+    "stdev": 0.472,
+    "p95": 9.132,
+    "max": 9.132
+  },
+  "arm_rtt_ms": {
+    "n": 1,
+    "min": 11.834,
+    "median": 11.834,
+    "mean": 11.834,
+    "stdev": 0.0,
+    "p95": 11.834,
+    "max": 11.834
+  },
+  "transitions": [
+    {
+      "t_s": 1.111,
+      "event": "SESSION_INIT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "brain=SAFE_STOP ctrl_connected=True guid=030068bad11800000094000000016800"
+    },
+    {
+      "t_s": 4.208,
+      "event": "ESTOP_BTN_B",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 140 3030604 (rtt=9.13ms)"
+    },
+    {
+      "t_s": 8.251,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 6570 READY 5651 3034647 (rtt=11.83ms)"
+    },
+    {
+      "t_s": 9.956,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=3 R=-3"
+    },
+    {
+      "t_s": 31.374,
+      "event": "SHUTDOWN_ESTOP",
+      "host_state": "ACTIVE",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 3134 3057795 (rtt=8.46ms)"
+    }
+  ]
+}
