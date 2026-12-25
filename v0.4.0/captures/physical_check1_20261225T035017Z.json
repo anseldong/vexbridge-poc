@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-25T03:50:17.402596Z",
+  "user_port": "/dev/cu.usbmodem103",
+  "deployed_slot": 3,
+  "file_hashes": {
+    "v0.4.0/brain/brain_drivetrain.py": "dadbe3f61e6beacc89f91902bf621c63521cdba2bbb882a6b39397b16b7f1c6f",
+    "v0.4.0/host/stadia_input_mapper.py": "1081541b1719ab5ad0db491f4ca11c2502c2f2266cb6d3a0f72af2f001caf3d3",
+    "v0.4.0/host/stadia_safety.py": "a617741f292d0df648dfd7c654e6cb0bdb8712ce47e5645dfc9d2fe2c644780d",
+    "v0.4.0/host/vexbridge_client.py": "48294e390e62e14fdc0deae5614e3eefcd7f0b971a32efa1074e1bc534583fbd",
+    "v0.4.0/host/stadia_vexbridge.py": "8642ff3445667573b0eba584c62cd4d040b909d526e9828fa933f39d17d7633c"
+  },
+  "boot_lines": [
+    "EVT READY SAFE_STOP 0 0 345982"
+  ],
+  "stat_boot": "STAT SAFE_STOP 0 0 0 0 0 0 0 0 BOOT 0 0 345997",
+  "arm_reply": "OK A 1 READY 14263 346036",
+  "arm_rtt_ms": 38.54,
+  "stat_armed": "STAT READY 0 0 1 1 0 0 0 0 NONE 0 0 346076",
+  "estop_reply": "OK S SAFE_STOP 0 0 2737 346128",
+  "estop_rtt_ms": 49.235,
+  "stat_stopped": "STAT SAFE_STOP 0 0 1 2 0 0 0 1 ESTOP 0 1 346162",
+  "check1_pass": true
+}

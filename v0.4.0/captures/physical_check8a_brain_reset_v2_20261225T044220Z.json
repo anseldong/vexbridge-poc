@@ -1,0 +1,87 @@
+{
+  "version": "0.4.0",
+  "run_id": "vexbridge_20261225T044227Z_928b4b59",
+  "timestamp_utc": "2026-12-25T04:42:27.280619Z",
+  "target_rate_hz": 20.0,
+  "active_window_s": 0.0,
+  "achieved_active_hz": 0.0,
+  "drives_sent": 0,
+  "drives_acked": 0,
+  "drives_missing": 0,
+  "drives_evicted_pending": 0,
+  "brain_errors": 0,
+  "estops_sent": 1,
+  "estops_failed": 0,
+  "arms_sent": 1,
+  "arms_succeeded": 1,
+  "ack_timeouts": 0,
+  "brain_resets_detected": 1,
+  "max_commands_per_write": 1,
+  "max_inflight_depth": 0,
+  "max_pending_acks_limit": 8,
+  "shutdown_estop_ok": true,
+  "shutdown_estop_error": null,
+  "bench_checks": {
+    "ready_to_active": false,
+    "estop_via_b": false,
+    "estop_via_stadia": false,
+    "rearm_via_menu_centered": true,
+    "rearm_rejected_off_center": false,
+    "disconnect_to_safe_stop": false,
+    "reconnect_stays_safe_stop": false,
+    "sustained_40hz_no_errors": false
+  },
+  "first20_rtt_mean_ms": null,
+  "last20_rtt_mean_ms": null,
+  "tx_ms": {},
+  "brain_proc_us": {},
+  "rtt_ms": {},
+  "estop_rtt_ms": {
+    "n": 1,
+    "min": 33.836,
+    "median": 33.836,
+    "mean": 33.836,
+    "stdev": 0.0,
+    "p95": 33.836,
+    "max": 33.836
+  },
+  "arm_rtt_ms": {
+    "n": 1,
+    "min": 29.97,
+    "median": 29.97,
+    "mean": 29.97,
+    "stdev": 0.0,
+    "p95": 29.97,
+    "max": 29.97
+  },
+  "transitions": [
+    {
+      "t_s": 1.024,
+      "event": "SESSION_INIT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "brain=SAFE_STOP host=SAFE_STOP ctrl_connected=True guid=030068bad11800000094000000016800"
+    },
+    {
+      "t_s": 22.008,
+      "event": "BRAIN_RESET",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "EVT READY SAFE_STOP 0 0 3500809"
+    },
+    {
+      "t_s": 45.751,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1 READY 10219 3524563 (rtt=29.97ms)"
+    },
+    {
+      "t_s": 46.059,
+      "event": "SHUTDOWN_ESTOP",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 5444 3524876 (rtt=33.84ms)"
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "version": "0.4.0",
+  "run_id": "vexbridge_20261225T040011Z_528497d2",
+  "timestamp_utc": "2026-12-25T04:00:11.808089Z",
+  "target_rate_hz": 30.0,
+  "active_window_s": 7.813,
+  "achieved_active_hz": 61.44,
+  "drives_sent": 480,
+  "drives_acked": 448,
+  "drives_missing": 8,
+  "drives_evicted_pending": 8,
+  "brain_errors": 24,
+  "estops_sent": 1,
+  "estops_failed": 0,
+  "arms_sent": 3,
+  "arms_succeeded": 3,
+  "ack_timeouts": 0,
+  "brain_resets_detected": 0,
+  "max_commands_per_write": 1,
+  "max_inflight_depth": 8,
+  "max_pending_acks_limit": 8,
+  "shutdown_estop_ok": true,
+  "shutdown_estop_error": null,
+  "bench_checks": {
+    "ready_to_active": true,
+    "estop_via_b": false,
+    "estop_via_stadia": false,
+    "rearm_via_menu_centered": true,
+    "rearm_rejected_off_center": false,
+    "disconnect_to_safe_stop": false,
+    "reconnect_stays_safe_stop": false,
+    "sustained_40hz_no_errors": false
+  },
+  "first20_rtt_mean_ms": 127.226,
+  "last20_rtt_mean_ms": 249.768,
+  "tx_ms": {
+    "n": 480,
+    "min": 0.007,
+    "median": 0.028,
+    "mean": 0.028,
+    "stdev": 0.009,
+    "p95": 0.037,
+    "max": 0.09
+  },
+  "brain_proc_us": {
+    "n": 448,
+    "min": 8700.0,
+    "median": 18420.5,
+    "mean": 18147.672,
+    "stdev": 3261.42,
+    "p95": 22669.0,
+    "max": 25712.0
+  },
+  "rtt_ms": {
+    "n": 448,
+    "min": 43.986,
+    "median": 182.807,
+    "mean": 182.439,
+    "stdev": 45.638,
+    "p95": 254.306,
+    "max": 270.87
+  },
+  "estop_rtt_ms": {
+    "n": 1,
+    "min": 39.879,
+    "median": 39.879,
+    "mean": 39.879,
+    "stdev": 0.0,
+    "p95": 39.879,
+    "max": 39.879
+  },
+  "arm_rtt_ms": {
+    "n": 3,
+    "min": 37.393,
+    "median": 40.12,
+    "mean": 39.665,
+    "stdev": 2.082,
+    "p95": 41.483,
+    "max": 41.483
+  },
+  "transitions": [
+    {
+      "t_s": 1.389,
+      "event": "SESSION_INIT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "brain=SAFE_STOP host=SAFE_STOP ctrl_connected=True guid=030068bad11800000094000000016800"
+    },
+    {
+      "t_s": 14.183,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 41 READY 9761 955262 (rtt=40.12ms)"
+    },
+    {
+      "t_s": 14.838,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=-2 R=2"
+    },
+    {
+      "t_s": 19.478,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 172 13316 960555"
+    },
+    {
+      "t_s": 19.5,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 173 14675 960577"
+    },
+    {
+      "t_s": 19.519,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 174 16830 960598"
+    },
+    {
+      "t_s": 19.541,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 175 16193 960618"
+    },
+    {
+      "t_s": 19.56,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 176 18295 960638"
+    },
+    {
+      "t_s": 19.582,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 177 13110 960659"
+    },
+    {
+      "t_s": 19.601,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 178 15837 960679"
+    },
+    {
+      "t_s": 19.654,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 180 13604 960731"
+    },
+    {
+      "t_s": 24.557,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 181 READY 6604 965644 (rtt=41.48ms)"
+    },
+    {
+      "t_s": 25.346,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=8 R=-8"
+    },
+    {
+      "t_s": 31.236,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 349 18422 972319"
+    },
+    {
+      "t_s": 31.254,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 350 13438 972342"
+    },
+    {
+      "t_s": 31.277,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 351 13089 972362"
+    },
+    {
+      "t_s": 31.295,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 352 12478 972383"
+    },
+    {
+      "t_s": 31.316,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 353 12580 972403"
+    },
+    {
+      "t_s": 31.337,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 354 13678 972423"
+    },
+    {
+      "t_s": 31.356,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 355 17183 972445"
+    },
+    {
+      "t_s": 31.404,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 357 13849 972491"
+    },
+    {
+      "t_s": 38.377,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 358 READY 10369 979476 (rtt=37.39ms)"
+    },
+    {
+      "t_s": 38.577,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=4 R=4"
+    },
+    {
+      "t_s": 44.109,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 515 16871 985207"
+    },
+    {
+      "t_s": 44.128,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 516 10580 985228"
+    },
+    {
+      "t_s": 44.147,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 517 12099 985247"
+    },
+    {
+      "t_s": 44.166,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 518 10407 985266"
+    },
+    {
+      "t_s": 44.186,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 519 15640 985285"
+    },
+    {
+      "t_s": 44.205,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 520 11897 985303"
+    },
+    {
+      "t_s": 44.224,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 521 12599 985324"
+    },
+    {
+      "t_s": 44.273,
+      "event": "BRAIN_ERR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "ERR NOT_ARMED SAFE_STOP 523 11398 985372"
+    },
+    {
+      "t_s": 46.43,
+      "event": "SHUTDOWN_ESTOP",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 4019 987541 (rtt=39.88ms)"
+    }
+  ]
+}

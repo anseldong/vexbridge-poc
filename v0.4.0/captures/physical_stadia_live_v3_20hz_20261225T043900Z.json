@@ -1,0 +1,132 @@
+{
+  "version": "0.4.0",
+  "run_id": "vexbridge_20261225T043912Z_083bc1c2",
+  "timestamp_utc": "2026-12-25T04:39:12.637923Z",
+  "target_rate_hz": 20.0,
+  "active_window_s": 32.932,
+  "achieved_active_hz": 19.89,
+  "drives_sent": 655,
+  "drives_acked": 654,
+  "drives_missing": 0,
+  "drives_evicted_pending": 0,
+  "brain_errors": 0,
+  "estops_sent": 2,
+  "estops_failed": 0,
+  "arms_sent": 2,
+  "arms_succeeded": 2,
+  "ack_timeouts": 0,
+  "brain_resets_detected": 0,
+  "max_commands_per_write": 1,
+  "max_inflight_depth": 2,
+  "max_pending_acks_limit": 8,
+  "shutdown_estop_ok": true,
+  "shutdown_estop_error": null,
+  "bench_checks": {
+    "ready_to_active": true,
+    "estop_via_b": true,
+    "estop_via_stadia": false,
+    "rearm_via_menu_centered": true,
+    "rearm_rejected_off_center": false,
+    "disconnect_to_safe_stop": false,
+    "reconnect_stays_safe_stop": false,
+    "sustained_40hz_no_errors": true
+  },
+  "first20_rtt_mean_ms": 38.638,
+  "last20_rtt_mean_ms": 42.304,
+  "tx_ms": {
+    "n": 655,
+    "min": 0.008,
+    "median": 0.026,
+    "mean": 0.027,
+    "stdev": 0.008,
+    "p95": 0.037,
+    "max": 0.067
+  },
+  "brain_proc_us": {
+    "n": 654,
+    "min": 8857.0,
+    "median": 17641.5,
+    "mean": 17399.635,
+    "stdev": 2965.836,
+    "p95": 21826.0,
+    "max": 24585.0
+  },
+  "rtt_ms": {
+    "n": 654,
+    "min": 27.858,
+    "median": 40.528,
+    "mean": 40.94,
+    "stdev": 5.677,
+    "p95": 50.064,
+    "max": 54.459
+  },
+  "estop_rtt_ms": {
+    "n": 2,
+    "min": 39.997,
+    "median": 46.902,
+    "mean": 46.902,
+    "stdev": 9.766,
+    "p95": 53.808,
+    "max": 53.808
+  },
+  "arm_rtt_ms": {
+    "n": 2,
+    "min": 25.955,
+    "median": 27.182,
+    "mean": 27.182,
+    "stdev": 1.737,
+    "p95": 28.41,
+    "max": 28.41
+  },
+  "transitions": [
+    {
+      "t_s": 1.51,
+      "event": "SESSION_INIT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "brain=SAFE_STOP host=SAFE_STOP ctrl_connected=True guid=030068bad11800000094000000016800"
+    },
+    {
+      "t_s": 14.24,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1 READY 11675 3298214 (rtt=25.95ms)"
+    },
+    {
+      "t_s": 15.244,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=3 R=-3"
+    },
+    {
+      "t_s": 36.776,
+      "event": "ESTOP_BTN_B",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 5510 3320775 (rtt=53.81ms)"
+    },
+    {
+      "t_s": 39.733,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 429 READY 8965 3323731 (rtt=28.41ms)"
+    },
+    {
+      "t_s": 40.057,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=6 R=6"
+    },
+    {
+      "t_s": 51.58,
+      "event": "SHUTDOWN_ESTOP",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 5457 3335591 (rtt=40.00ms)"
+    }
+  ]
+}

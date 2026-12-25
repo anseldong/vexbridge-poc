@@ -1,0 +1,15 @@
+{
+  "check": "CHECK_8B_AND_9_POST_USB_RECONNECT",
+  "port": "/dev/cu.usbmodem103",
+  "init_lines_buffered": [],
+  "post_reconnect_stat": "STAT SAFE_STOP 0 0 188 189 0 0 1 1 WATCHDOG 257 250 3630232",
+  "post_reconnect_ping_rtt_ms": 24.58,
+  "state": "SAFE_STOP",
+  "stop_reason": "WATCHDOG",
+  "wd_trips": 1,
+  "last_wd_ms": 257,
+  "unarmed_drive_sent": "D 50 50 189",
+  "unarmed_drive_reply": "ERR NOT_ARMED SAFE_STOP 189 12203 3630257",
+  "post_reject_stat": "STAT SAFE_STOP 0 0 188 189 1 0 1 1 WATCHDOG 257 250 3630290",
+  "explicit_rearm_required_verified": true
+}

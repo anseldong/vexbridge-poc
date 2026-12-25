@@ -1,0 +1,210 @@
+{
+  "package": "vexbridge",
+  "version": "0.4.0-dev",
+  "stage": "Stage A (Simple Split-Arcade PORT8/PORT5 Drivetrain \u2014 Physical Verification 9/9 PASS; Full-Power 100%/100% Run Captured)",
+  "generated_utc": "2026-12-25T04:48:40Z",
+  "brain_only_verification": "10/10 PASS (Slot 3, 0 motors connected)",
+  "physical_motor_verification": true,
+  "physical_motor_verification_summary": "9/9 PASS (Slot 3, PORT8/PORT5 only, 30% speed / 40% torque caps, 20 Hz median RTT 40.5 ms)",
+  "drivetrain_ports": {
+    "left": "PORT8 (verified reversed=False for North-facing front)",
+    "right": "PORT5 (verified reversed=True for North-facing front)"
+  },
+  "deferred_ports_excluded": [
+    "PORT1",
+    "PORT6",
+    "PORT9",
+    "PORT10"
+  ],
+  "baseline_preserved_immutable": [
+    "release/vexbridge-0.3.0-rc1",
+    "release/vexbridge-0.3.1",
+    "brain_protocol.py"
+  ],
+  "test_summary": {
+    "host_mocked_suites_passed": 8,
+    "host_mocked_tests_passed": 91,
+    "host_mocked_tests_failed": 0,
+    "brain_only_checks_passed": 10,
+    "brain_only_checks_total": 10,
+    "physical_drivetrain_checks_passed": 9,
+    "physical_drivetrain_checks_total": 9
+  },
+  "files": [
+    {
+      "path": "BRAIN_ONLY_TEST_RESULTS.md",
+      "bytes": 6204,
+      "sha256": "95b3ed41bf45277d95d3ca184c153ced3a943ebe955fd27d34458e82b177217a"
+    },
+    {
+      "path": "PHYSICAL_TEST_RESULTS.md",
+      "bytes": 8916,
+      "sha256": "68548bb9364dc91992f7448b0156b989f5a8ce9b1fb6443905adb0b68037547b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6756,
+      "sha256": "a2bf9dc5dd9ad2a36c368a42090b09f41ce1fd5a0d0b59aa122c6ffb797fd804"
+    },
+    {
+      "path": "TEST_RESULTS.md",
+      "bytes": 4974,
+      "sha256": "7b04ecd75eac11576852728b38a64af55b6f82dbe60e063384061a8752fc2551"
+    },
+    {
+      "path": "brain/brain_drivetrain.py",
+      "bytes": 18515,
+      "sha256": "9a4bf5f95f06250142d41e3de170c8b24736722a6701310aa8f6596c78d407ed"
+    },
+    {
+      "path": "captures/brain_only_20261225T022320Z.json",
+      "bytes": 12023,
+      "sha256": "79dadaf664c255ab14d4f570239e6a7c06ab8eac46871aa442e22ba155f1dd63"
+    },
+    {
+      "path": "captures/physical_check1_20261225T035017Z.json",
+      "bytes": 1094,
+      "sha256": "24e0f3b6696581a8b46a17d992812361921ce5282bf791aa836a2d18c28535cd"
+    },
+    {
+      "path": "captures/physical_check8a_brain_reset_20261225T044100Z.json",
+      "bytes": 1641,
+      "sha256": "ce800dd204851082553eb95ae0816ff26362fa35028958874da909405bdbc8b4"
+    },
+    {
+      "path": "captures/physical_check8a_brain_reset_v2_20261225T044220Z.json",
+      "bytes": 2152,
+      "sha256": "f7abf66d9fec118a335c9fb8fdad01b0306b0351edf8b0164e47a50bfd35567e"
+    },
+    {
+      "path": "captures/physical_check8b_usb_disconnect_20261225T044330Z.json",
+      "bytes": 2703,
+      "sha256": "848a97109a49a957bd44a1f4cab124f7f408a377da74ee6ae12dfd3eb288290b"
+    },
+    {
+      "path": "captures/physical_check9_usb_reconnect_20261225T044440Z.json",
+      "bytes": 568,
+      "sha256": "7e506e713f4ef61cffb1c3d7c9aff2f30a2036b16e310c40f2d944d2843ad194"
+    },
+    {
+      "path": "captures/physical_polarity_p1_port8_20261225T035555Z.json",
+      "bytes": 1064,
+      "sha256": "d70bed015b274353de2aa4011b3140d12831794acfd9c43d32c3eb1a287095f6"
+    },
+    {
+      "path": "captures/physical_polarity_p2_port5_20261225T035720Z.json",
+      "bytes": 1077,
+      "sha256": "5c189e36cacab3ae41db6ed82189622d1efa5e8f8ac4cf7a12a1ebc431950415"
+    },
+    {
+      "path": "captures/physical_polarity_p3_both_20261225T035818Z.json",
+      "bytes": 1899,
+      "sha256": "cb3b33ec596c998cf0156c88767a52f66c3bad4930c1d795bf70087d3c4a87c8"
+    },
+    {
+      "path": "captures/physical_stadia_fullspeed_20hz_20261225T044710Z.json",
+      "bytes": 2702,
+      "sha256": "4017a1327027ecb3907ca1f9789c8adaf9021c181af103a6110041344ab58cf1"
+    },
+    {
+      "path": "captures/physical_stadia_live_20261225T040011Z.json",
+      "bytes": 7741,
+      "sha256": "b82e9c19c56813bb45d956e8f38ebcfc545afcbe78058eb51c090adaf954b058"
+    },
+    {
+      "path": "captures/physical_stadia_live_v2_20261225T043400Z.json",
+      "bytes": 3813,
+      "sha256": "a267480c4a34f011a9dc2c86dcd4f3c056b4c018172dee6a4f43918e57344b7b"
+    },
+    {
+      "path": "captures/physical_stadia_live_v3_20hz_20261225T043900Z.json",
+      "bytes": 3081,
+      "sha256": "39480bf3b9a2597ca689b925b7654bfaf5369e89534c0c87fb1f0a904d993f4b"
+    },
+    {
+      "path": "host/stadia_diagnostic.py",
+      "bytes": 30438,
+      "sha256": "3e4b1a4029d56e45efda95cfc4ed9a7c66a8b6344f8f939075427a2d33e27b40"
+    },
+    {
+      "path": "host/stadia_input_mapper.py",
+      "bytes": 16527,
+      "sha256": "1081541b1719ab5ad0db491f4ca11c2502c2f2266cb6d3a0f72af2f001caf3d3"
+    },
+    {
+      "path": "host/stadia_safety.py",
+      "bytes": 9485,
+      "sha256": "a617741f292d0df648dfd7c654e6cb0bdb8712ce47e5645dfc9d2fe2c644780d"
+    },
+    {
+      "path": "host/stadia_vexbridge.py",
+      "bytes": 36675,
+      "sha256": "60feff3c7c1705787baab8b3f50442dc330858fad00c5df8b279a0370f563232"
+    },
+    {
+      "path": "host/vexbridge_client.py",
+      "bytes": 22488,
+      "sha256": "48294e390e62e14fdc0deae5614e3eefcd7f0b971a32efa1074e1bc534583fbd"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 14,
+      "sha256": "e7277bb5a0c03f2c4d5759ea2e139901be458794fbd8ff6194352ef9f39aba9d"
+    },
+    {
+      "path": "tests/_path_setup.py",
+      "bytes": 390,
+      "sha256": "65064cf942bae24706dda4600b31495573a4ab116f4d233b94637d8669d87970"
+    },
+    {
+      "path": "tests/mock_vex.py",
+      "bytes": 5038,
+      "sha256": "757724f9e3e1a83e94d129c2e58705073009c3eb87c3b148555630a3187b05fe"
+    },
+    {
+      "path": "tests/run_all_tests.py",
+      "bytes": 2622,
+      "sha256": "d1d19323dd29b9599ac6682db1c54585899099aa176b9874187452776fd1f974"
+    },
+    {
+      "path": "tests/test_phase3b_host.py",
+      "bytes": 17802,
+      "sha256": "339b96e9c549a5068da6bfc1c8c149aaf7693e11e0933af85e546a8464ce5109"
+    },
+    {
+      "path": "tests/test_phase3c_faults.py",
+      "bytes": 24658,
+      "sha256": "83ebf19c5a722c8c7de487b03aabefa81e1c21b8066969e3f8a9a18d7dc500c8"
+    },
+    {
+      "path": "tests/test_phase3d_hardening.py",
+      "bytes": 22753,
+      "sha256": "0634c2bb6d1150c6fa778e61758221d572a075cf37aad7d6b031e7023ee58009"
+    },
+    {
+      "path": "tests/test_phase3f_patch.py",
+      "bytes": 13579,
+      "sha256": "1c3169037b9c507f61ff6241b586eb74d0dd8e0ad63cc12f3ff0d7dd31168b65"
+    },
+    {
+      "path": "tests/test_stage_a_arcade.py",
+      "bytes": 10208,
+      "sha256": "d7cd50832c38ce173035944da03dd4b7356ad70b70b4ac4b7d58eff30cfd0dd9"
+    },
+    {
+      "path": "tests/test_stage_a_brain.py",
+      "bytes": 18472,
+      "sha256": "590e72e763be69c3aa80caa97f47aea9e138a61ecdfe760922dc8ba129a202a2"
+    },
+    {
+      "path": "tests/test_stage_a_host.py",
+      "bytes": 20063,
+      "sha256": "b506198fe6c8d03b20746bdc19b4fc8ffe8db75cd559ae5a67628f7775e1ab50"
+    },
+    {
+      "path": "tests/test_stage_a_static.py",
+      "bytes": 6837,
+      "sha256": "38fecab92e66a097553b3ac6269a852c3cd6e6690a6e7f89125cd51329786537"
+    }
+  ]
+}

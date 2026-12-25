@@ -1,0 +1,41 @@
+# VEXBridge Phase 4 — `Rev 2.1` Design Consolidation Changelog
+
+**Document ID:** `VEXBRIDGE-P4-CHG-21`  
+**Scope:** Summary of all normative changes from `Rev 2.0` → **`Rev 2.1`** across the Phase 4 planning package  
+**Consolidated Sources:** `PHASE4_REVISION_AUDIT.md` (`AUD-R2-01`..`08`) & `PHASE4_THIRD_PASS_REVIEW.md` (`R3-01`..`11` / `C3-01`..`10`)  
+**Immutable Historical Records Preserved Untouched:** `PHASE4C_INDEPENDENT_REVIEW.md`, `PHASE4_THIRD_PASS_REVIEW.md`, `release/vexbridge-0.3.0-rc1/`, `release/vexbridge-0.3.1/`, `brain_protocol.py`  
+**Date:** 2026-12-23  
+
+---
+
+## 1. Summary of Resolved Contradictions & Engineering Changes
+
+| Change Area | Source IDs | What Was Contradictory / Missing in `Rev 2.0` | Exact Resolution Merged in `Rev 2.1` | Documents Updated |
+|---|---|---|---|---|
+| **Same-Batch E-Stop Processing** | `AUD-R2-01`, `R3-01`, `C3-01` | Hoisting `"S"` ahead of other lines in a drained ring batch allowed `[A 50, S]` to re-arm after `"S"` AND caused legitimate pre-E-stop `[D 100, S]` frames to emit spurious `ERR NOT_ARMED` (`brain_errors += 1`). | Replaced with two-step batch rule: seeing `"S"` anywhere in batch calls `stop_all(BRAKE)` & slew reset `(0, 0)` immediately BEFORE parsing, processes FIFO up to last `"S"` (`0` motor spin, `0` spurious `ERR`), and rejects any post-`"S"` `D` (`ERR NOT_ARMED`) or `A` (`ERR ESTOP_PREEMPT`). | `4A` §3.2–3.3, `4B` §2.7/2.13/`FMEA-01`/`SAC-02`, `4D` `T4D-005`, `4E` §8, `RTM` |
+| **Partial Serial Write & E-Stop Recovery Framing** | `R3-02`, `C3-02` | Under `C-3`'s `<= 50 ms` non-blocking write timeout, a mid-frame partial `"D 80 "` followed by `"S\n"` concatenated into `"D 80 S\n"` (`ERR MALFORMED`), silently swallowing E-stop. | Host `estop()` and `ACK_TIMEOUT` ALWAYS transmit `"\nS\n"` (3 bytes; leading `\n` flushes any partial line without changing wire protocol; Brain ignores blank lines). Init/reconnect sends leading `"\n"` before `P\n`/`C\n`. | `4A` §4.1/5.1, `4B` §2.2/2.7/`FMEA-15`/`SAC-04`/`SAC-17`, `4D` `T4D-002b`/`T4D-009`, `4E` §4/8, `RTM` |
+| **Motor Re-Configuration After Disconnect/Reconnect** | `R3-03`, `C3-03` | `set_max_torque()` and `set_stopping()` were only called once at Brain `INIT`; unplugging/replugging a Smart Motor power-cycles its MSP430 back to `100%` torque / `COAST` `[HYPOTHESIS]`. | `DrivetrainHAL.configure_all()` (`set_max_torque`, `set_stopping`, `stop(BRAKE)`) now runs BOTH at `INIT` AND on **every successful `A <seq>` re-arm**; added `FMEA-17`. | `4A` §2.2/3.2/3.4/7, `4B` §2.8/`FMEA-17`/`SAC-05`, `4D` `T4D-005`/`014`/`024`, `4E` §4/8/11, `RTM` |
+| **Host `_cfg_verified` Lifecycle & `ACK_TIMEOUT` TX** | `R3-04`, `C3-04` | Host requirement to re-verify `CFG` after reboot lacked a state variable/trigger, and `ACK_TIMEOUT` `S\n` call risked blocking `500 ms` waiting for `OK S` on a silent Brain. | Defined explicit `self._cfg_verified` flag cleared on `EVT READY`, `ERR NOT_ARMED`, `ACK_TIMEOUT`, and reconnect; Menu re-arm runs `P\n`+`C\n` before `A <seq>` whenever `_cfg_verified == False`. `ACK_TIMEOUT` sends fire-and-forget non-blocking `"\nS\n"` (`<= 50 ms`). | `4A` §4.2/7, `4B` §2.4/2.8/2.12/`FMEA-02`/`10`/`SAC-05`/`06`/`10`, `4D` `T4D-002`/`003`/`004`/`009b`/`021`, `4E` §1/8, `RTM` |
+| **Per-Side Zero-Speed Stopping** | `R3-05`, `C3-05` | `PHASE4A` §3.2 checked `if scaled_l == 0 and scaled_r == 0`, causing single-wheel pivots `(+30, 0)` to invoke `right.spin(FORWARD, 0, PERCENT)` — directly contradicting `PHASE4B` §2.10. | Unified per-side dispatch in `DrivetrainHAL.apply_drive(out_l, out_r)`: any side with `out_side == 0` invokes `stop_side(..., BRAKE)`, NEVER `spin(..., 0, PERCENT)`. | `4A` §3.2/6.2, `4B` §2.10/`FMEA-05`/`SAC-08`, `4D` `T4D-005`/`016`/`023`, `4E` §4/8/11, `RTM` |
+| **Software vs. Physical Unplug Latency & Edge `EVT`** | `AUD-R2-04`, `AUD-R2-06`, `R3-06`, `C3-06` | `SAC-07` claimed `<= 30 ms` physical unplug stop ignoring VEXos's own Smart Port disconnect debounce `t_vexos_unplug_detect` and 60 fps camera `16.7 ms` quantization; polling `installed()` in `SAFE_STOP` risked `100 Hz` `EVT` stdout spam. | Split into **`SAC-07a`** (SW reaction `<= 1` tick via Brain timestamp + edge-triggered `EVT MOTOR_FAULT`, `0` spam) and **`SAC-07b`** (physical unplug `<= 300 ms` bound logging `t_vexos_unplug_detect`, 60 fps video confirming wheel halt). | `4A` §2.1/3.2/8, `4B` §2.9/`FMEA-06`/`SAC-07a`/`07b`, `4D` `T4D-005`/`007`/`024`, `4E` §8/11, `RTM` |
+| **`v0.3.1` Regression Compatibility & Layout** | `R3-07`, `C3-07` | Running unmodified `v0.3.1` tests against `v0.4.0` contradicted `BRIDGE_VERSION == "0.3.1"` (`test_phase3f_patch.py`), `C-2` (`30 Hz`), `C-5` (`CFG`), and `PHASE4E` nested `host/`/`tests/` directories. | Kept `release/vexbridge-0.3.1/` (`57/57`) immutable; specified ported `release/vexbridge-0.4.0/tests/` 57-case suite (`placeholder_mode=True`, `allow_40hz=True`, `BRIDGE_VERSION == "0.4.0"`) plus portable `tests/_path_setup.py` (`../host` via `__file__`). | `4A` §7, `4B` `SAC-16`, `4D` `T4D-001`, `4E` §2/4/11, `RTM` |
+| **Asymmetric `dt_ms`-Based Slew Limiting** | `AUD-R2-02`, `R3-08`, `C3-08` | Hardcoded `2%/10ms` broke on `15 ms` ticks, and symmetric `200%/s` slew caused `500 ms` forward run-on during `+100% -> -100%` stick reversals at `100%` speed. | Specified actual `dt_ms`-based asymmetric slew: `200%/s` acceleration away from `0`, `>= 800%/s` fast deceleration toward `0` (`<= 125 ms` from `100%` to `0%`), `0`-tick stop/fault bypass. | `4A` §6.1/6.3, `4B` §2.10/`FMEA-05`/`SAC-09`, `4D` `T4D-005`/`023`/`031`, `4E` §8, `RTM` |
+| **`OK D` Echo, Battery/Thermal Provenance, `ERR HW_FAULT`** | `AUD-R2-03`, `AUD-R2-05`, `R3-09`, `C3-09` | `OK D` raw vs. scaled echo was ambiguous; `low_batt_streak` wasn't reset on stop/arm; `ERR HW_FAULT` gave no diagnostic cause; `OVER_TEMP` lacked a Stage 0 test & hysteresis; thresholds lacked `[HYPOTHESIS]` provenance. | Locked `OK D` scaled echo baseline (marked for human sign-off); reset `low_batt_streak = 0` on stop & arm; host auto-queries `M\n` on `ERR HW_FAULT`; added mocked `OVER_TEMP` (`56 °C` trip / `<= 50 °C` clear) to `T4D-005`; tagged `6600/6500/6000 mV` & `55/50 °C` explicitly `[HYPOTHESIS]`. | `4A` §3.2/4.2/5.1/6.1/6.4, `4B` §2.8/`FMEA-13`/`SAC-05`/`18`, `4D` `T4D-003`/`005`/`011`/`014`/`026`, `4E` §1/8, `RTM` |
+| **IQ2 Runtime Hypotheses, Multi-CDC Port Binding, & Quantitative Tests** | `AUD-R2-07`, `AUD-R2-08`, `R3-10`, `R3-11`, `C3-10` | `ports[-1]` broke with unrelated USB CDC devices; `readline(65)` idle spin, empty-port `Motor()`, and `Motor.temperature()` fidelity were unprobed; `T4D-013`/`T4D-020` observability needed split; `T4D-015`/`T4D-031`/`032` lacked tolerances; `ACK_TIMEOUT` had no live test. | Hardened `find_iq2_user_port()` via `ioreg` VID/PID `IOCalloutDevice` binding; added Stage 1–2 probes (`T4D-007`/`008`/`013`/`019`/`020c`); added live Stage 1 `T4D-009b` (`ACK_TIMEOUT`); added `30 ± 5 RPM` (`T4D-015`) & `d_stop <= d_arena_radius - 0.50 m` (`T4D-031`/`032`); tagged every test's Execution Domain & physical supervision requirement. | `4A` §2.1/4.1/8, `4B` `FMEA-08`/`11`/`13`/`15`/`SAC-10`/`12`/`14`/`15`/`17`, `4D` §1/§1.1/§6, `4E` §4/11, `RTM` |
+
+---
+
+## 2. Document Revision Matrix
+
+| File | Previous Revision | Consolidated Revision |
+|---|---|---|
+| `PHASE4A_ARCHITECTURE_DESIGN.md` | `VEXBRIDGE-P4A-ARCH-001 Rev 2.0` | **`VEXBRIDGE-P4A-ARCH-001 Rev 2.1`** |
+| `PHASE4B_SAFETY_REQUIREMENTS.md` | `VEXBRIDGE-P4B-SAFE-001 Rev 2.0` | **`VEXBRIDGE-P4B-SAFE-001 Rev 2.1`** |
+| `PHASE4C_INDEPENDENT_REVIEW.md` | `VEXBRIDGE-P4C-REV-001` | **UNCHANGED (Immutable)** |
+| `PHASE4D_VERIFICATION_PLAN.md` | `VEXBRIDGE-P4D-VER-001 Rev 2.0` | **`VEXBRIDGE-P4D-VER-001 Rev 2.1`** |
+| `PHASE4E_RELEASE_PLAN.md` | `VEXBRIDGE-P4E-REL-001 Rev 2.0` | **`VEXBRIDGE-P4E-REL-001 Rev 2.1`** |
+| `PHASE4_REVISION_TRACEABILITY.md` | `VEXBRIDGE-P4-RTM-001 Rev 1.0` | **`VEXBRIDGE-P4-RTM-001 Rev 2.1`** |
+| `PHASE4_REVISION_AUDIT.md` | `VEXBRIDGE-P4-AUDIT-002` | **`VEXBRIDGE-P4-AUDIT-003 (Rev 2.1)`** |
+| `PHASE4_THIRD_PASS_REVIEW.md` | `VEXBRIDGE-P4-REV3-001` | **UNCHANGED (Immutable)** |
+| `PHASE4_REV21_CHANGELOG.md` | *(new)* | **`VEXBRIDGE-P4-CHG-21`** |
+| `PHASE4_HUMAN_APPROVAL_CHECKLIST.md` | *(new)* | **`VEXBRIDGE-P4-GATE-21`** |

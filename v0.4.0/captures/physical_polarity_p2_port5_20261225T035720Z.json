@@ -1,0 +1,60 @@
+{
+  "step": "P2_PORT5_RIGHT_ONLY",
+  "commanded": "D 0 50 -> scaled (0%, 15%) for 0.60 s",
+  "pre_stat": "STAT SAFE_STOP 0 0 11 15 0 0 0 4 ESTOP 0 1889 769030",
+  "arm_reply": "OK A 12 READY 10860 769064",
+  "drive_acks": [
+    {
+      "seq": 13,
+      "L": 0,
+      "R": 15,
+      "rtt_ms": 45.07
+    },
+    {
+      "seq": 14,
+      "L": 0,
+      "R": 15,
+      "rtt_ms": 46.4
+    },
+    {
+      "seq": 15,
+      "L": 0,
+      "R": 15,
+      "rtt_ms": 44.81
+    },
+    {
+      "seq": 16,
+      "L": 0,
+      "R": 15,
+      "rtt_ms": 39.27
+    },
+    {
+      "seq": 17,
+      "L": 0,
+      "R": 15,
+      "rtt_ms": 44.76
+    },
+    {
+      "seq": 18,
+      "L": 0,
+      "R": 15,
+      "rtt_ms": 45.03
+    },
+    {
+      "seq": 19,
+      "L": 0,
+      "R": 15,
+      "rtt_ms": 37.73
+    },
+    {
+      "seq": 20,
+      "L": 0,
+      "R": 15,
+      "rtt_ms": 44.26
+    }
+  ],
+  "neutral_reply": "OK D 21 ACTIVE 0 0 15183 769729",
+  "estop_reply": "OK S SAFE_STOP 0 0 5725 769780",
+  "estop_rtt_ms": 41.049,
+  "post_stat": "STAT SAFE_STOP 0 0 21 26 0 0 0 5 ESTOP 0 1892 769815"
+}

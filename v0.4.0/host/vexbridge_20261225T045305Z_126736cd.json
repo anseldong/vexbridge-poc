@@ -1,0 +1,124 @@
+{
+  "version": "0.4.0",
+  "run_id": "vexbridge_20261225T045305Z_126736cd",
+  "timestamp_utc": "2026-12-25T04:53:05.818176Z",
+  "target_rate_hz": 20.0,
+  "active_window_s": 0.688,
+  "achieved_active_hz": 20.33,
+  "drives_sent": 14,
+  "drives_acked": 8,
+  "drives_missing": 0,
+  "drives_evicted_pending": 0,
+  "brain_errors": 0,
+  "estops_sent": 1,
+  "estops_failed": 1,
+  "arms_sent": 1,
+  "arms_succeeded": 1,
+  "ack_timeouts": 1,
+  "brain_resets_detected": 0,
+  "max_commands_per_write": 1,
+  "max_inflight_depth": 6,
+  "max_pending_acks_limit": 8,
+  "shutdown_estop_ok": false,
+  "shutdown_estop_error": "TimeoutError: Timed out waiting for response starting with ('OK S ', 'ERR ')",
+  "bench_checks": {
+    "ready_to_active": true,
+    "estop_via_b": false,
+    "estop_via_stadia": false,
+    "rearm_via_menu_centered": true,
+    "rearm_rejected_off_center": false,
+    "disconnect_to_safe_stop": false,
+    "reconnect_stays_safe_stop": false,
+    "sustained_40hz_no_errors": false
+  },
+  "first20_rtt_mean_ms": null,
+  "last20_rtt_mean_ms": null,
+  "tx_ms": {
+    "n": 14,
+    "min": 0.019,
+    "median": 0.031,
+    "mean": 0.036,
+    "stdev": 0.029,
+    "p95": 0.134,
+    "max": 0.134
+  },
+  "brain_proc_us": {
+    "n": 8,
+    "min": 12194.0,
+    "median": 16169.5,
+    "mean": 16614.5,
+    "stdev": 2888.754,
+    "p95": 20771.0,
+    "max": 20771.0
+  },
+  "rtt_ms": {
+    "n": 8,
+    "min": 31.261,
+    "median": 44.868,
+    "mean": 44.407,
+    "stdev": 6.854,
+    "p95": 52.795,
+    "max": 52.795
+  },
+  "estop_rtt_ms": {},
+  "arm_rtt_ms": {
+    "n": 1,
+    "min": 28.061,
+    "median": 28.061,
+    "mean": 28.061,
+    "stdev": 0.0,
+    "p95": 28.061,
+    "max": 28.061
+  },
+  "transitions": [
+    {
+      "t_s": 1.032,
+      "event": "SESSION_INIT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "brain=SAFE_STOP host=SAFE_STOP ctrl_connected=True guid=030068bad11800000094000000016800"
+    },
+    {
+      "t_s": 2.637,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 2913 READY 12253 4120474 (rtt=28.06ms)"
+    },
+    {
+      "t_s": 3.078,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=10 R=-10"
+    },
+    {
+      "t_s": 3.766,
+      "event": "ACK_TIMEOUT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "ACTIVE",
+      "detail": "silence=300.2ms tx=\\nS\\n"
+    },
+    {
+      "t_s": 21.537,
+      "event": "ARM_TIMEOUT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "ACTIVE",
+      "detail": "Timed out waiting for response starting with ('STAT ',)"
+    },
+    {
+      "t_s": 26.855,
+      "event": "ARM_TIMEOUT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "ACTIVE",
+      "detail": "Timed out waiting for response starting with ('STAT ',)"
+    },
+    {
+      "t_s": 29.525,
+      "event": "SHUTDOWN_ESTOP_FAILED",
+      "host_state": "SAFE_STOP",
+      "brain_state": "ACTIVE",
+      "detail": "TimeoutError: Timed out waiting for response starting with ('OK S ', 'ERR ')"
+    }
+  ]
+}

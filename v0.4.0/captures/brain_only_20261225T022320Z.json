@@ -1,0 +1,480 @@
+{
+  "timestamp_utc": "2026-12-25T02:23:20.356446Z",
+  "scope": "Stage A Brain-Only Verification (ZERO motors connected, Slot 3)",
+  "brain_file": "v0.4.0/brain/brain_drivetrain.py",
+  "brain_file_bytes": 18371,
+  "user_port": "/dev/cu.usbmodem1103",
+  "checks": {
+    "1_startup_safe_stop_boot": {
+      "status": "PASS",
+      "stat_state": "SAFE_STOP",
+      "stop_reason": "BOOT",
+      "left": 0,
+      "right": 0,
+      "last_seq": 0,
+      "ping_rtt_ms": 26.434
+    },
+    "2_evt_ready_and_stat": {
+      "status": "PASS",
+      "evt_ready": [
+        "EVT READY SAFE_STOP 0 0 418558"
+      ],
+      "boot_lines": [
+        "EVT READY SAFE_STOP 0 0 418558"
+      ],
+      "stat1": "STAT SAFE_STOP 0 0 0 0 0 0 0 0 BOOT 0 0 418573",
+      "stat2": "STAT SAFE_STOP 0 0 0 0 0 0 0 0 BOOT 0 3 419166",
+      "bg_tick_delta_550ms": 3,
+      "brain_ms_delta_550ms": 593
+    },
+    "3_drive_rejected_disarmed": {
+      "status": "PASS",
+      "replies": [
+        {
+          "cmd": "D 50 50 1",
+          "reply": "ERR NOT_ARMED SAFE_STOP 1 10405 419204",
+          "rtt_ms": 41.352
+        },
+        {
+          "cmd": "D -100 100 2",
+          "reply": "ERR NOT_ARMED SAFE_STOP 2 12197 419252",
+          "rtt_ms": 46.821
+        },
+        {
+          "cmd": "D 0 0 3",
+          "reply": "ERR NOT_ARMED SAFE_STOP 3 14615 419294",
+          "rtt_ms": 41.638
+        }
+      ],
+      "stat": "STAT SAFE_STOP 0 0 0 0 3 0 0 0 BOOT 0 3 419333"
+    },
+    "4_estop_and_repeated_estop": {
+      "status": "PASS",
+      "runs": [
+        {
+          "i": 1,
+          "reply": "OK S SAFE_STOP 0 0 3272 419370",
+          "tx_ms": 0.008,
+          "rtt_ms": 38.178
+        },
+        {
+          "i": 2,
+          "reply": "OK S SAFE_STOP 0 0 5622 419407",
+          "tx_ms": 0.023,
+          "rtt_ms": 37.036
+        },
+        {
+          "i": 3,
+          "reply": "OK S SAFE_STOP 0 0 3785 419444",
+          "tx_ms": 0.026,
+          "rtt_ms": 38.358
+        },
+        {
+          "i": 4,
+          "reply": "OK S SAFE_STOP 0 0 5384 419486",
+          "tx_ms": 0.02,
+          "rtt_ms": 40.529
+        },
+        {
+          "i": 5,
+          "reply": "OK S SAFE_STOP 0 0 5773 419524",
+          "tx_ms": 0.022,
+          "rtt_ms": 37.086
+        }
+      ],
+      "estop_rtt_summary": {
+        "n": 5,
+        "min": 37.036,
+        "median": 38.178,
+        "mean": 38.237,
+        "stdev": 1.418,
+        "p95": 40.529,
+        "max": 40.529
+      },
+      "estops_delta": 5,
+      "stat": "STAT SAFE_STOP 0 0 0 5 3 0 0 5 ESTOP 0 4 419556"
+    },
+    "5_malformed_oversized_partial_recovery": {
+      "status": "PASS",
+      "malformed_and_oversized": [
+        {
+          "sent_len": 6,
+          "expected": "ERR MALFORMED",
+          "reply": "ERR MALFORMED SAFE_STOP 0 5560 419590",
+          "ok": true
+        },
+        {
+          "sent_len": 12,
+          "expected": "ERR MALFORMED",
+          "reply": "ERR MALFORMED SAFE_STOP 0 7130 419623",
+          "ok": true
+        },
+        {
+          "sent_len": 10,
+          "expected": "ERR OUT_OF_RANGE",
+          "reply": "ERR OUT_OF_RANGE SAFE_STOP 6 11672 419660",
+          "ok": true
+        },
+        {
+          "sent_len": 8,
+          "expected": "ERR MALFORMED",
+          "reply": "ERR MALFORMED SAFE_STOP 0 4186 419703",
+          "ok": true
+        },
+        {
+          "sent_len": 2,
+          "expected": "ERR MALFORMED",
+          "reply": "ERR MALFORMED SAFE_STOP 0 3574 419735",
+          "ok": true
+        },
+        {
+          "sent_len": 4,
+          "expected": "ERR MALFORMED",
+          "reply": "ERR MALFORMED SAFE_STOP 0 4978 419767",
+          "ok": true
+        },
+        {
+          "sent_len": 91,
+          "expected": "ERR LINE_TOO_LONG",
+          "reply": "ERR LINE_TOO_LONG SAFE_STOP 0 4439 419804",
+          "ok": true
+        }
+      ],
+      "partial_recovery_lines": [
+        "ERR MALFORMED SAFE_STOP 0 2636 419873",
+        "OK S SAFE_STOP 0 0 1586 419883"
+      ],
+      "partial_recovery_ms": 48.003
+    },
+    "6_arm_rejected_hw_fault": {
+      "status": "PASS",
+      "arm_replies": [
+        {
+          "seq": 1,
+          "reply": "ERR HW_FAULT SAFE_STOP 1 7632 419948",
+          "rtt_ms": 34.257
+        },
+        {
+          "seq": 2,
+          "reply": "ERR HW_FAULT SAFE_STOP 2 8215 419983",
+          "rtt_ms": 33.79
+        }
+      ],
+      "stat": "STAT SAFE_STOP 0 0 0 6 13 0 0 6 MOTOR_FAULT 0 7 420020"
+    },
+    "7_idle_stdin_and_concurrent_stdout": {
+      "status": "PASS",
+      "idle_wall_s": 3.022,
+      "bg_tick_before": 7,
+      "bg_tick_after": 21,
+      "bg_tick_delta": 14,
+      "brain_ms_delta": 3025,
+      "post_idle_ping_rtt_ms": 20.77
+    },
+    "8_usb_serial_30hz_stability": {
+      "status": "PASS",
+      "ixon_ixoff_disabled": true,
+      "run_30hz_20s": {
+        "target_hz": 30.0,
+        "wall_s": 20.003,
+        "achieved_hz": 29.15,
+        "sent": 583,
+        "acked": 583,
+        "corrupt": 0,
+        "timeouts": 0,
+        "brain_ms_monotonic": true,
+        "tx_ms": {
+          "n": 583,
+          "min": 0.007,
+          "median": 0.03,
+          "mean": 0.028,
+          "stdev": 0.009,
+          "p95": 0.039,
+          "max": 0.105
+        },
+        "rtt_ms": {
+          "n": 583,
+          "min": 15.691,
+          "median": 33.493,
+          "mean": 33.062,
+          "stdev": 3.693,
+          "p95": 36.952,
+          "max": 39.584
+        },
+        "estop_proc_us": {
+          "n": 58,
+          "min": 47.0,
+          "median": 5337.0,
+          "mean": 3975.276,
+          "stdev": 2296.255,
+          "p95": 6570.0,
+          "max": 8968.0
+        }
+      },
+      "run_40hz_5s_probe": {
+        "target_hz": 40.0,
+        "wall_s": 5.018,
+        "achieved_hz": 29.1,
+        "sent": 146,
+        "acked": 146,
+        "corrupt": 0,
+        "timeouts": 0,
+        "brain_ms_monotonic": true,
+        "tx_ms": {
+          "n": 146,
+          "min": 0.013,
+          "median": 0.028,
+          "mean": 0.026,
+          "stdev": 0.006,
+          "p95": 0.032,
+          "max": 0.066
+        },
+        "rtt_ms": {
+          "n": 146,
+          "min": 29.898,
+          "median": 34.103,
+          "mean": 34.351,
+          "stdev": 1.793,
+          "p95": 37.642,
+          "max": 39.391
+        },
+        "estop_proc_us": {
+          "n": 14,
+          "min": 110.0,
+          "median": 3296.5,
+          "mean": 3478.0,
+          "stdev": 2298.579,
+          "p95": 6127.0,
+          "max": 6127.0
+        }
+      }
+    },
+    "9_brain_reset_detection_host_failsafe": {
+      "status": "PASS",
+      "brain_resets_detected": 1,
+      "host_state": "SAFE_STOP",
+      "host_reason": "BRAIN_RESET",
+      "drives_sent": 0,
+      "needs_ping_resync": true
+    },
+    "10_clean_shutdown_and_reconnect": {
+      "status": "PASS",
+      "shutdown_estop_ok": true,
+      "shutdown_estop_error": null,
+      "reconnect_stat": "STAT SAFE_STOP 0 0 0 1 0 0 0 1 ESTOP 0 2 453280",
+      "reconnect_ping_rtt_ms": 29.526,
+      "reconnect_estop_reply": "OK S SAFE_STOP 0 0 1905 453322",
+      "reconnect_estop_rtt_ms": 38.593
+    }
+  },
+  "raw_transcript": [
+    {
+      "t": 129287.1265,
+      "tag": "vexcom --stop",
+      "data": {
+        "rc": 0,
+        "err": ""
+      }
+    },
+    {
+      "t": 129289.1989,
+      "tag": "vexcom --slot 3 --write /Users/anseldong/.gemini/antigravity/scratch/vexbridge-poc/v0.4.0/brain/brain_drivetrain.py --run",
+      "data": {
+        "rc": 0,
+        "err": ""
+      }
+    },
+    {
+      "t": 129291.5087,
+      "tag": "boot_rx",
+      "data": [
+        "EVT READY SAFE_STOP 0 0 418558"
+      ]
+    },
+    {
+      "t": 129291.5352,
+      "tag": "ping1",
+      "data": {
+        "tx_ms": 0.03,
+        "rtt_ms": 26.434,
+        "raw": "STAT SAFE_STOP 0 0 0 0 0 0 0 0 BOOT 0 0 418573"
+      }
+    },
+    {
+      "t": 129292.1266,
+      "tag": "ping2",
+      "data": {
+        "tx_ms": 0.021,
+        "rtt_ms": 36.374,
+        "raw": "STAT SAFE_STOP 0 0 0 0 0 0 0 0 BOOT 0 3 419166"
+      }
+    },
+    {
+      "t": 129292.2862,
+      "tag": "check3_d_reject",
+      "data": [
+        {
+          "cmd": "D 50 50 1",
+          "reply": "ERR NOT_ARMED SAFE_STOP 1 10405 419204",
+          "rtt_ms": 41.352
+        },
+        {
+          "cmd": "D -100 100 2",
+          "reply": "ERR NOT_ARMED SAFE_STOP 2 12197 419252",
+          "rtt_ms": 46.821
+        },
+        {
+          "cmd": "D 0 0 3",
+          "reply": "ERR NOT_ARMED SAFE_STOP 3 14615 419294",
+          "rtt_ms": 41.638
+        }
+      ]
+    },
+    {
+      "t": 129292.5085,
+      "tag": "check4_estops",
+      "data": [
+        {
+          "i": 1,
+          "reply": "OK S SAFE_STOP 0 0 3272 419370",
+          "tx_ms": 0.008,
+          "rtt_ms": 38.178
+        },
+        {
+          "i": 2,
+          "reply": "OK S SAFE_STOP 0 0 5622 419407",
+          "tx_ms": 0.023,
+          "rtt_ms": 37.036
+        },
+        {
+          "i": 3,
+          "reply": "OK S SAFE_STOP 0 0 3785 419444",
+          "tx_ms": 0.026,
+          "rtt_ms": 38.358
+        },
+        {
+          "i": 4,
+          "reply": "OK S SAFE_STOP 0 0 5384 419486",
+          "tx_ms": 0.02,
+          "rtt_ms": 40.529
+        },
+        {
+          "i": 5,
+          "reply": "OK S SAFE_STOP 0 0 5773 419524",
+          "tx_ms": 0.022,
+          "rtt_ms": 37.086
+        }
+      ]
+    },
+    {
+      "t": 129292.8703,
+      "tag": "check5_malformed_partial",
+      "data": {
+        "mal": [
+          {
+            "sent_len": 6,
+            "expected": "ERR MALFORMED",
+            "reply": "ERR MALFORMED SAFE_STOP 0 5560 419590",
+            "ok": true
+          },
+          {
+            "sent_len": 12,
+            "expected": "ERR MALFORMED",
+            "reply": "ERR MALFORMED SAFE_STOP 0 7130 419623",
+            "ok": true
+          },
+          {
+            "sent_len": 10,
+            "expected": "ERR OUT_OF_RANGE",
+            "reply": "ERR OUT_OF_RANGE SAFE_STOP 6 11672 419660",
+            "ok": true
+          },
+          {
+            "sent_len": 8,
+            "expected": "ERR MALFORMED",
+            "reply": "ERR MALFORMED SAFE_STOP 0 4186 419703",
+            "ok": true
+          },
+          {
+            "sent_len": 2,
+            "expected": "ERR MALFORMED",
+            "reply": "ERR MALFORMED SAFE_STOP 0 3574 419735",
+            "ok": true
+          },
+          {
+            "sent_len": 4,
+            "expected": "ERR MALFORMED",
+            "reply": "ERR MALFORMED SAFE_STOP 0 4978 419767",
+            "ok": true
+          },
+          {
+            "sent_len": 91,
+            "expected": "ERR LINE_TOO_LONG",
+            "reply": "ERR LINE_TOO_LONG SAFE_STOP 0 4439 419804",
+            "ok": true
+          }
+        ],
+        "partial_lines": [
+          "ERR MALFORMED SAFE_STOP 0 2636 419873",
+          "OK S SAFE_STOP 0 0 1586 419883"
+        ],
+        "rec_ms": 48.003
+      }
+    },
+    {
+      "t": 129292.974,
+      "tag": "check6_hw_fault",
+      "data": [
+        {
+          "seq": 1,
+          "reply": "ERR HW_FAULT SAFE_STOP 1 7632 419948",
+          "rtt_ms": 34.257
+        },
+        {
+          "seq": 2,
+          "reply": "ERR HW_FAULT SAFE_STOP 2 8215 419983",
+          "rtt_ms": 33.79
+        }
+      ]
+    },
+    {
+      "t": 129321.319,
+      "tag": "vexcom --stop",
+      "data": {
+        "rc": 0,
+        "err": ""
+      }
+    },
+    {
+      "t": 129323.4829,
+      "tag": "vexcom --slot 3 --write /Users/anseldong/.gemini/antigravity/scratch/vexbridge-poc/v0.4.0/brain/brain_drivetrain.py --run",
+      "data": {
+        "rc": 0,
+        "err": ""
+      }
+    },
+    {
+      "t": 129326.2939,
+      "tag": "vexcom --stop",
+      "data": {
+        "rc": 0,
+        "err": ""
+      }
+    }
+  ],
+  "brain_info": {
+    "name": "AnselVEXIQGen2Brain",
+    "vexos": "0x01000900",
+    "python_vm": "0x01000015",
+    "battery_pct": 88,
+    "device_count": 0,
+    "radio_linked": 0
+  },
+  "termios_iflag": 4,
+  "ixon_ixoff_disabled": true,
+  "summary": {
+    "passed": 10,
+    "total": 10,
+    "failed": 0
+  }
+}

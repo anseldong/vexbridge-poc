@@ -1,0 +1,160 @@
+{
+  "version": "0.4.0",
+  "run_id": "vexbridge_20261225T043339Z_3cc07adf",
+  "timestamp_utc": "2026-12-25T04:33:39.552106Z",
+  "target_rate_hz": 30.0,
+  "active_window_s": 46.489,
+  "achieved_active_hz": 29.77,
+  "drives_sent": 1384,
+  "drives_acked": 1334,
+  "drives_missing": 36,
+  "drives_evicted_pending": 36,
+  "brain_errors": 0,
+  "estops_sent": 4,
+  "estops_failed": 0,
+  "arms_sent": 3,
+  "arms_succeeded": 3,
+  "ack_timeouts": 1,
+  "brain_resets_detected": 0,
+  "max_commands_per_write": 1,
+  "max_inflight_depth": 8,
+  "max_pending_acks_limit": 8,
+  "shutdown_estop_ok": true,
+  "shutdown_estop_error": null,
+  "bench_checks": {
+    "ready_to_active": true,
+    "estop_via_b": true,
+    "estop_via_stadia": false,
+    "rearm_via_menu_centered": true,
+    "rearm_rejected_off_center": false,
+    "disconnect_to_safe_stop": false,
+    "reconnect_stays_safe_stop": false,
+    "sustained_40hz_no_errors": true
+  },
+  "first20_rtt_mean_ms": 100.194,
+  "last20_rtt_mean_ms": 250.717,
+  "tx_ms": {
+    "n": 1384,
+    "min": 0.006,
+    "median": 0.027,
+    "mean": 0.027,
+    "stdev": 0.008,
+    "p95": 0.037,
+    "max": 0.103
+  },
+  "brain_proc_us": {
+    "n": 1334,
+    "min": 8527.0,
+    "median": 18356.5,
+    "mean": 18053.017,
+    "stdev": 3448.871,
+    "p95": 23621.0,
+    "max": 26944.0
+  },
+  "rtt_ms": {
+    "n": 1334,
+    "min": 35.933,
+    "median": 163.721,
+    "mean": 160.146,
+    "stdev": 61.029,
+    "p95": 252.669,
+    "max": 271.249
+  },
+  "estop_rtt_ms": {
+    "n": 3,
+    "min": 23.417,
+    "median": 68.733,
+    "mean": 78.191,
+    "stdev": 60.063,
+    "p95": 142.422,
+    "max": 142.422
+  },
+  "arm_rtt_ms": {
+    "n": 3,
+    "min": 25.922,
+    "median": 35.508,
+    "mean": 32.791,
+    "stdev": 5.992,
+    "p95": 36.943,
+    "max": 36.943
+  },
+  "transitions": [
+    {
+      "t_s": 1.031,
+      "event": "SESSION_INIT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "brain=SAFE_STOP host=SAFE_STOP ctrl_connected=True guid=030068bad11800000094000000016800"
+    },
+    {
+      "t_s": 4.742,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1 READY 9444 2955329 (rtt=25.92ms)"
+    },
+    {
+      "t_s": 5.233,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=8 R=8"
+    },
+    {
+      "t_s": 43.428,
+      "event": "ESTOP_BTN_B",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 5861 2994053 (rtt=68.73ms)"
+    },
+    {
+      "t_s": 45.323,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1136 READY 9381 2995944 (rtt=35.51ms)"
+    },
+    {
+      "t_s": 45.661,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=4 R=4"
+    },
+    {
+      "t_s": 46.618,
+      "event": "ESTOP_BTN_B",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 6700 2997246 (rtt=142.42ms)"
+    },
+    {
+      "t_s": 51.661,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1162 READY 10065 3002289 (rtt=36.94ms)"
+    },
+    {
+      "t_s": 52.269,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=7 R=-7"
+    },
+    {
+      "t_s": 59.817,
+      "event": "ACK_TIMEOUT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "ACTIVE",
+      "detail": "silence=301.5ms tx=\\nS\\n"
+    },
+    {
+      "t_s": 61.055,
+      "event": "SHUTDOWN_ESTOP",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "OK S SAFE_STOP 0 0 6220 3011697 (rtt=23.42ms)"
+    }
+  ]
+}

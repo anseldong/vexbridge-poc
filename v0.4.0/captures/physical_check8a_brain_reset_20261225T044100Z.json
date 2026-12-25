@@ -1,0 +1,57 @@
+{
+  "version": "0.4.0",
+  "run_id": "vexbridge_20261225T044115Z_02301642",
+  "timestamp_utc": "2026-12-25T04:41:15.458735Z",
+  "target_rate_hz": 20.0,
+  "active_window_s": 0.0,
+  "achieved_active_hz": 0.0,
+  "drives_sent": 0,
+  "drives_acked": 0,
+  "drives_missing": 0,
+  "drives_evicted_pending": 0,
+  "brain_errors": 0,
+  "estops_sent": 0,
+  "estops_failed": 1,
+  "arms_sent": 0,
+  "arms_succeeded": 0,
+  "ack_timeouts": 0,
+  "brain_resets_detected": 0,
+  "max_commands_per_write": 0,
+  "max_inflight_depth": 0,
+  "max_pending_acks_limit": 8,
+  "shutdown_estop_ok": false,
+  "shutdown_estop_error": "TimeoutError: Timed out waiting for response starting with ('OK S ', 'ERR ')",
+  "bench_checks": {
+    "ready_to_active": false,
+    "estop_via_b": false,
+    "estop_via_stadia": false,
+    "rearm_via_menu_centered": false,
+    "rearm_rejected_off_center": false,
+    "disconnect_to_safe_stop": false,
+    "reconnect_stays_safe_stop": false,
+    "sustained_40hz_no_errors": false
+  },
+  "first20_rtt_mean_ms": null,
+  "last20_rtt_mean_ms": null,
+  "tx_ms": {},
+  "brain_proc_us": {},
+  "rtt_ms": {},
+  "estop_rtt_ms": {},
+  "arm_rtt_ms": {},
+  "transitions": [
+    {
+      "t_s": 1.494,
+      "event": "SESSION_INIT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "brain=SAFE_STOP host=SAFE_STOP ctrl_connected=True guid=030068bad11800000094000000016800"
+    },
+    {
+      "t_s": 36.795,
+      "event": "SHUTDOWN_ESTOP_FAILED",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "TimeoutError: Timed out waiting for response starting with ('OK S ', 'ERR ')"
+    }
+  ]
+}

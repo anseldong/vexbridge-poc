@@ -1,0 +1,110 @@
+{
+  "version": "0.4.0",
+  "run_id": "vexbridge_20261225T044714Z_72777c5e",
+  "timestamp_utc": "2026-12-25T04:47:14.363572Z",
+  "target_rate_hz": 20.0,
+  "active_window_s": 37.592,
+  "achieved_active_hz": 9.55,
+  "drives_sent": 359,
+  "drives_acked": 359,
+  "drives_missing": 0,
+  "drives_evicted_pending": 0,
+  "brain_errors": 0,
+  "estops_sent": 0,
+  "estops_failed": 0,
+  "arms_sent": 1,
+  "arms_succeeded": 1,
+  "ack_timeouts": 0,
+  "brain_resets_detected": 0,
+  "max_commands_per_write": 1,
+  "max_inflight_depth": 2,
+  "max_pending_acks_limit": 8,
+  "shutdown_estop_ok": false,
+  "shutdown_estop_error": "Serial connection already closed/failed (Brain watchdog fallback)",
+  "bench_checks": {
+    "ready_to_active": true,
+    "estop_via_b": false,
+    "estop_via_stadia": false,
+    "rearm_via_menu_centered": true,
+    "rearm_rejected_off_center": false,
+    "disconnect_to_safe_stop": false,
+    "reconnect_stays_safe_stop": false,
+    "sustained_40hz_no_errors": true
+  },
+  "first20_rtt_mean_ms": 41.829,
+  "last20_rtt_mean_ms": 36.662,
+  "tx_ms": {
+    "n": 359,
+    "min": 0.011,
+    "median": 0.028,
+    "mean": 0.029,
+    "stdev": 0.016,
+    "p95": 0.037,
+    "max": 0.296
+  },
+  "brain_proc_us": {
+    "n": 359,
+    "min": 8948.0,
+    "median": 14175.0,
+    "mean": 14454.284,
+    "stdev": 3022.57,
+    "p95": 20407.0,
+    "max": 22947.0
+  },
+  "rtt_ms": {
+    "n": 359,
+    "min": 25.881,
+    "median": 37.69,
+    "mean": 37.905,
+    "stdev": 5.205,
+    "p95": 47.654,
+    "max": 54.812
+  },
+  "estop_rtt_ms": {},
+  "arm_rtt_ms": {
+    "n": 1,
+    "min": 30.734,
+    "median": 30.734,
+    "mean": 30.734,
+    "stdev": 0.0,
+    "p95": 30.734,
+    "max": 30.734
+  },
+  "transitions": [
+    {
+      "t_s": 1.011,
+      "event": "SESSION_INIT",
+      "host_state": "SAFE_STOP",
+      "brain_state": "SAFE_STOP",
+      "detail": "brain=SAFE_STOP host=SAFE_STOP ctrl_connected=True guid=030068bad11800000094000000016800"
+    },
+    {
+      "t_s": 13.798,
+      "event": "SAFE_STOP->READY",
+      "host_state": "READY",
+      "brain_state": "READY",
+      "detail": "OK A 1 READY 11721 3779906 (rtt=30.73ms)"
+    },
+    {
+      "t_s": 14.55,
+      "event": "READY->ACTIVE",
+      "host_state": "ACTIVE",
+      "brain_state": "READY",
+      "detail": "L=5 R=5"
+    },
+    {
+      "t_s": 52.268,
+      "event": "SERIAL_ERROR",
+      "host_state": "SAFE_STOP",
+      "brain_state": "ACTIVE",
+      "detail": "RX: OSError: [Errno 6] Device not configured"
+    },
+    {
+      "t_s": 52.448,
+      "event": "SHUTDOWN_SERIAL_ALREADY_CLOSED",
+      "host_state": "SAFE_STOP",
+      "brain_state": "ACTIVE",
+      "detail": "Serial connection already closed/failed (Brain watchdog fallback)"
+    }
+  ]
+}
